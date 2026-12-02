@@ -1,41 +1,60 @@
-import { createClient } from "@/lib/supabase/server"
-import { ProjectCard } from "./project-card"
-import { AnimateOnScroll } from "./animate-on-scroll"
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { LIVE_DEMOS } from "@/lib/portfolio-data";
 
-export async function Projects() {
-  const supabase = await createClient()
-  const { data: projects, error } = await supabase.from('Projects').select('*')
-
-  if (error) {
-    console.error('Error fetching projects:', error)
-  }
-
+export function Projects() {
   return (
-    <section id="projects" className="container mx-auto max-w-[1280px] px-6">
-      <AnimateOnScroll>
-        <span className="caption mb-3">-MIS PROYECTOS</span>
-      </AnimateOnScroll>
-      <AnimateOnScroll delay={100}>
-        <h2 className="font-bold text-primary mb-3">PROYECTOS RECIENTES</h2>
-      </AnimateOnScroll>
-      <AnimateOnScroll delay={200}>
-        <p className="text-gray-4">En esta sección puedes ver algunos de los proyectos que he realizado o en los que estoy trabajando actualmente.</p>
-      </AnimateOnScroll>
+    <section id="demos" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+      <div className="max-w-2xl border-b border-gray-1 pb-8">
+        <h2 className="text-[length:var(--text-heading)] font-bold leading-[1.08] tracking-[-0.025em] text-gray-5">
+          Demos reales listas para probar en tu celular
+        </h2>
+        <p className="mt-4 max-w-[58ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
+          Abre cualquiera de estas muestras interactivas para comprobar la
+          velocidad, la claridad comercial y cómo conectan al visitante directo
+          con WhatsApp.
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-8">
-        {
-          projects && projects.length > 0 ? (
-            projects.map((project, index) => (
-              <AnimateOnScroll key={project.id} delay={index * 100} className="h-full">
-                <ProjectCard {...project} />
-              </AnimateOnScroll>
-            ))
-          ) : (
-            <p className="text-gray-4 col-span-full text-center py-10">No se encontraron proyectos.</p>
-          )
-        }
+      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+        {LIVE_DEMOS.map((demo) => (
+          <article key={demo.id} className="flex flex-col">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-gray-1 bg-black-3">
+              <Image
+                src={demo.image}
+                alt={demo.imageAlt}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="mt-5 flex flex-1 flex-col">
+              <p className="text-[length:var(--text-sm)] font-medium text-primary">
+                {demo.niche}
+              </p>
+              <h3 className="mt-1.5 text-[length:var(--text-heading)] font-bold leading-[1.15] tracking-[-0.02em] text-gray-5">
+                {demo.name}
+              </h3>
+              <p className="mt-3 max-w-[44ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
+                {demo.outcome}
+              </p>
+
+              <div className="mt-6 pt-1">
+                <a
+                  href={demo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[length:var(--text-sm)] font-semibold text-gray-5 underline decoration-primary underline-offset-4 transition-colors duration-150 hover:text-primary"
+                >
+                  <span>Ver demo en vivo</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
-  )
+  );
 }
-

@@ -1,56 +1,57 @@
-import { Icon } from "@iconify/react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/portfolio-data";
 
 export function Hero() {
+  const heroCtaHref = buildWhatsAppUrl(
+    "Hola Roy, quiero pedir una muestra visual gratis para la web de mi negocio."
+  );
+
   return (
-    <section id="about" className="h-fit lg:h-screen min-h-[700px] py-24 flex flex-col lg:flex-row items-center px-6 container max-w-[1280px] mx-auto justify-center gap-6">
-      {/* Avatar: desliza desde la izquierda */}
-      <Image
-        className="block animate-fade-right"
-        src="/Avatar-Portafolio.png"
-        alt="Avatar"
-        width={500}
-        height={500}
-        priority
-        fetchPriority="high"
-        sizes="(max-width: 768px) 100vw, 500px"
+    <section
+      id="inicio"
+      className="relative flex min-h-[88dvh] items-center justify-center overflow-hidden px-6 pb-20 pt-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,rgba(0,255,153,0.12),transparent_65%)]"
       />
 
-      <div className="space-y-6 max-w-[600px]">
-        {/* Caption: fade up sin delay */}
-        <span className="caption animate-fade-up">-MI NOMBRE ES</span>
-
-        {/* H1: fade up con delay 100ms */}
-        <h1 className="text-2xl lg:text-5xl/snug font-bold animate-fade-up delay-100">
-          <span className="text-primary">ROY HUAMAN</span> <br />
-          <span className="text-gray-5">DESARROLLADOR WEB</span>
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
+        <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-gray-5">
+          Páginas web rápidas que convierten tus anuncios en clientes
         </h1>
 
-        {/* Párrafo: fade up con delay 200ms */}
-        <p className="text-gray-4 font-medium lg:text-lg animate-fade-up delay-200">
-          ¡Bienvenido! Soy un entusiasta de la programación. Ayudo a empresas y emprendedores a digitalizar sus ideas mediante aplicaciones web robustas, escalables y optimizadas para SEO.
+        <p className="mt-6 max-w-[46ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
+          Diseño y desarrollo sitios a medida que cargan al instante en celular
+          y llevan clientes directo a tu WhatsApp.
         </p>
 
-        {/* Iconos sociales: fade up con delay 300ms + efectos hover + float */}
-        <div className="flex gap-4 animate-fade-up delay-300">
+        <div className="mt-9">
           <a
-            href="https://github.com/royandresdev"
+            href={heroCtaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 transition-all duration-300 hover:scale-120 hover:text-primary text-gray-4 animate-float"
-            aria-label="GitHub"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-4 text-[length:var(--text-body)] font-bold text-[#0B120E] transition-colors duration-150 hover:bg-primary/90"
           >
-            <Icon icon="bi:github" fontSize={32} />
+            <span>Pedir muestra gratis por WhatsApp</span>
+            <ArrowUpRight className="size-5" aria-hidden="true" />
           </a>
-          <a
-            href="https://www.linkedin.com/in/royhuamanavila"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 transition-all duration-300 hover:scale-120 hover:text-primary text-gray-4 animate-float [animation-delay:1.5s]"
-            aria-label="LinkedIn"
-          >
-            <Icon icon="mdi:linkedin" fontSize={32} />
-          </a>
+        </div>
+
+        <div className="mt-10 flex items-center gap-3.5 text-left">
+          <Image
+            src="/Avatar-Portafolio.png"
+            alt="Roy Huaman"
+            width={44}
+            height={44}
+            priority
+            className="h-11 w-11 rounded-full object-cover ring-1 ring-primary/40"
+          />
+          <p className="text-[length:var(--text-sm)] text-gray-4">
+            <strong className="font-semibold text-gray-5">Roy Huaman</strong> ·
+            Desarrollo web en Lima, Perú
+          </p>
         </div>
       </div>
     </section>

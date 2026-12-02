@@ -1,20 +1,16 @@
-import { Suspense } from "react";
 import { Contact } from "@/components/contact";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
-import { ProjectsSkeleton } from "@/components/projects-skeleton";
 import { Skills } from "@/components/skills";
 
 export default function Home() {
   return (
-    <main className="background font-dm-sans space-y-24">
+    <main className="background min-h-screen font-dm-sans text-gray-5">
       <Header />
       <Hero />
-      <Suspense fallback={<ProjectsSkeleton />}>
-        <Projects />
-      </Suspense>
+      <Projects />
       <Skills />
       <Contact />
       <Footer />

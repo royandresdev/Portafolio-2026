@@ -1,45 +1,37 @@
 import type { Metadata } from "next";
-import { Geist, DM_Sans } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.royandresdev.com"),
-  title: "Roy Huaman | royandresdev - Fullstack Developer",
-  description: "Portafolio profesional de Roy Huaman (royandresdev), Fullstack Developer apasionado por crear software sólido, escalable y optimizado.",
+  title: "royandresdev | Páginas web rápidas para negocios en Lima",
+  description:
+    "Diseño y desarrollo de Landing Pages y Webs Corporativas rápidas en celular que convierten tus anuncios en clientes por WhatsApp.",
   icons: {
     icon: "/Logo.svg",
   },
-  alternates: {
-    canonical: "/",
-  },
-  keywords: ["royandresdev", "Roy Huaman", "Fullstack Developer", "Desarrollador Web", "React", "Next.js"],
+  keywords: [
+    "royandresdev",
+    "Roy Huaman",
+    "diseño web Lima",
+    "landing page Perú",
+    "páginas web para clínicas",
+  ],
   authors: [{ name: "Roy Huaman" }],
   openGraph: {
-    title: "Roy Huaman | royandresdev - Fullstack Developer",
-    description: "Portafolio profesional de Roy Huaman (royandresdev), Fullstack Developer apasionado por crear software sólido, escalable y optimizado.",
-    url: "https://www.royandresdev.com",
-    siteName: "Roy Huaman | royandresdev",
-    locale: "es_ES",
+    title: "royandresdev | Páginas web que convierten anuncios en clientes",
+    description:
+      "Landing Pages y Webs Corporativas rápidas en celular, conectadas directo a tu WhatsApp y sin mensualidades obligatorias.",
+    siteName: "royandresdev",
+    locale: "es_PE",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Roy Huaman | royandresdev - Fullstack Developer",
-    description: "Portafolio profesional de Roy Huaman (royandresdev), Fullstack Developer apasionado por crear software sólido, escalable y optimizado.",
-  },
 };
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  display: "swap",
-  subsets: ["latin"],
-});
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   display: "swap",
   subsets: ["latin"],
-  weight: ["400", "500", "700"], // Ajusta según tus necesidades
+  weight: ["400", "500", "700"],
 });
 
 export default function RootLayout({
@@ -49,11 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://res.cloudinary.com" />
-        <link rel="preconnect" href="https://vggtrffoascdbyqxdccw.supabase.co" />
-      </head>
-      <body className={`${geistSans.variable} ${dmSans.variable} antialiased font-dm-sans`}>
+      <body className={`${dmSans.variable} antialiased font-dm-sans bg-black-2 text-gray-5`}>
         {children}
       </body>
     </html>

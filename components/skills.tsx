@@ -1,98 +1,141 @@
-import { Icon } from "@iconify/react";
-import { AnimateOnScroll } from "./animate-on-scroll";
+"use client";
 
-const techs = [
-  { name: "NextJS", icon: "skill-icons:nextjs-dark" },
-  { name: "React", icon: "logos:react" },
-  { name: "Tailwind", icon: "logos:tailwindcss-icon" },
-  { name: "Redux", icon: "logos:redux" },
-  { name: "Typescript", icon: "devicon:typescript" },
-  { name: "HTML", icon: "vscode-icons:file-type-html" },
-  { name: "CSS", icon: "devicon:css" },
-  { name: "Figma", icon: "material-icon-theme:figma" },
-  { name: "Supabase", icon: "skill-icons:supabase-dark" }
-];
+import { useState } from "react";
+import { ArrowUpRight, Check } from "lucide-react";
+import {
+  PROCESS_STEPS,
+  SERVICE_PLANS,
+  buildWhatsAppUrl,
+} from "@/lib/portfolio-data";
 
 export function Skills() {
-  return (
-    <section id="skills" className="container mx-auto max-w-[1280px] px-6">
-      {/* Header */}
-      <AnimateOnScroll>
-        <span className="caption mb-4">- MIS HABILIDADES</span>
-      </AnimateOnScroll>
-      <AnimateOnScroll delay={100}>
-        <h2 className="mb-4 text-primary">EDUCACIÓN Y HABILIDADES</h2>
-      </AnimateOnScroll>
-      <AnimateOnScroll delay={200}>
-        <p className="text-gray-4 mb-16">
-          A lo largo de mi carrera he tenido la oportunidad de formarme en
-          diferentes áreas, lo que me ha permitido adquirir conocimientos y
-          habilidades en diversas tecnologías.
-        </p>
-      </AnimateOnScroll>
+  const [selectedPlanId, setSelectedPlanId] = useState<"landing" | "corporativa">(
+    "landing"
+  );
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-18">
-        {/* Formación Académica */}
-        <div className="space-y-8">
-          <AnimateOnScroll animation="fade-right" delay={100}>
-            <h3 className="text-xl lg:text-[32px] text-primary font-medium mb-8">Formación Académica</h3>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll animation="fade-right" delay={200}>
-            <div className="flex items-center gap-4">
-              <Icon icon="basil:university-solid" className="text-primary text-[32px]" />
-              <div>
-                <h4 className="text-gray-5 font-bold text-lg lg:text-xl">Ingeniería de Software</h4>
-                <p className="text-gray-4">Instituto San Ignacio de Loyola</p>
-                <p className="text-gray-4">2021 - Pausado</p>
-              </div>
-            </div>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll animation="fade-right" delay={300}>
-            <div className="flex items-center gap-4">
-              <Icon icon="fluent:certificate-16-filled" className="text-primary text-[32px]" />
-              <div>
-                <h4 className="text-gray-5 font-bold text-lg lg:text-xl">Java</h4>
-                <p className="text-gray-4">Cibertec</p>
-                <p className="text-gray-4">2020 - 2021</p>
-              </div>
-            </div>
-          </AnimateOnScroll>
-        </div>
-
-        {/* Habilidades Técnicas */}
-        <div>
-          <AnimateOnScroll delay={200}>
-            <h3 className="text-xl lg:text-[32px] text-primary font-medium mb-8">Habilidades Técnicas</h3>
-          </AnimateOnScroll>
-          <AnimateOnScroll delay={300}>
-            <CarouselSkills />
-          </AnimateOnScroll>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function CarouselSkills() {
-  const doubled = [...techs, ...techs]
+  const plan =
+    SERVICE_PLANS.find((item) => item.id === selectedPlanId) ??
+    SERVICE_PLANS[0];
 
   return (
-    <div className="marquee-container bg-black-3 border border-gray-2 rounded-[32px] py-6 overflow-hidden custom-shadow cursor-pointer">
-      <div className="marquee-track px-5">
-        {doubled.map((tech, i) => (
-          <div
-            key={i}
-            className="flex flex-col items-center gap-3 shrink-0 transition-transform hover:scale-110"
-          >
-            <div className="size-16 flex items-center justify-center">
-              <Icon icon={tech.icon} className="text-[72px]" />
-            </div>
-            <p className="text-gray-5 font-medium text-base">{tech.name}</p>
+    <div className="border-t border-gray-1 bg-black-3/40">
+      <section id="servicios" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <div className="flex flex-col gap-6 border-b border-gray-1 pb-10 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <h2 className="text-[length:var(--text-heading)] font-bold leading-[1.08] tracking-[-0.025em] text-gray-5">
+              Elige el formato ideal para tu negocio
+            </h2>
+            <p className="mt-4 max-w-[56ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
+              Sin suscripciones mensuales obligatorias. Pagas una sola vez y la
+              web queda publicada y lista para recibir tráfico.
+            </p>
           </div>
-        ))}
-      </div>
+
+          <div
+            role="tablist"
+            aria-label="Seleccionar tipo de servicio"
+            className="inline-flex self-start rounded-lg border border-gray-1 bg-black-2 p-1"
+          >
+            {SERVICE_PLANS.map((item) => {
+              const selected = item.id === plan.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setSelectedPlanId(item.id)}
+                  className={`rounded-md px-4 py-2.5 text-[length:var(--text-sm)] font-semibold transition-colors duration-150 ${
+                    selected
+                      ? "bg-primary text-[#0B120E]"
+                      : "text-gray-4 hover:text-gray-5"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-6">
+            <div className="flex flex-wrap items-baseline gap-4">
+              <span className="tabular-nums text-[length:var(--text-heading)] font-bold text-primary">
+                {plan.price}
+              </span>
+              <span className="text-[length:var(--text-sm)] text-gray-4">
+                {plan.billingNote}
+              </span>
+            </div>
+
+            <p className="mt-5 max-w-[52ch] text-[length:var(--text-body)] leading-relaxed text-gray-5">
+              {plan.summary}
+            </p>
+            <p className="mt-3 max-w-[52ch] text-[length:var(--text-sm)] leading-relaxed text-gray-4">
+              {plan.idealFor}
+            </p>
+
+            <div className="mt-8">
+              <a
+                href={buildWhatsAppUrl(plan.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-[length:var(--text-sm)] font-bold text-[#0B120E] transition-colors duration-150 hover:bg-primary/90"
+              >
+                <span>Solicitar propuesta por WhatsApp</span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <ul className="lg:col-span-6 divide-y divide-gray-1 border-y border-gray-1">
+            {plan.deliverables.map((point) => (
+              <li
+                key={point}
+                className="flex items-start gap-3.5 py-4 text-[length:var(--text-body)] text-gray-5"
+              >
+                <Check
+                  className="mt-1 size-4 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        id="proceso"
+        className="mx-auto max-w-6xl border-t border-gray-1 px-6 py-20 lg:py-24"
+      >
+        <div className="max-w-2xl">
+          <h2 className="text-[length:var(--text-heading)] font-bold leading-[1.08] tracking-[-0.025em] text-gray-5">
+            Cómo trabajamos sin riesgo para tu inversión
+          </h2>
+          <p className="mt-4 max-w-[58ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
+            Un proceso directo pensado para dueños de negocio que necesitan
+            resultados rápidos sin trámites técnicos.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
+          {PROCESS_STEPS.map((item) => (
+            <div key={item.step} className="border-t border-gray-1 pt-6">
+              <p className="tabular-nums text-[length:var(--text-sm)] font-bold text-primary">
+                Paso {item.step}
+              </p>
+              <h3 className="mt-2 text-[length:var(--text-heading)] font-bold leading-[1.15] tracking-[-0.02em] text-gray-5">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-[length:var(--text-body)] leading-relaxed text-gray-4">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
-  )
+  );
 }

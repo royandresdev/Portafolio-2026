@@ -1,182 +1,142 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Icon } from "@iconify/react";
-import { Formik, Form, Field, ErrorMessage } from "formik";
-import { ContactSchema } from "@/lib/validations/contact-schema";
-import { AnimateOnScroll } from "./animate-on-scroll";
-import { sendEmail } from "@/app/actions/send-email";
 import { useState } from "react";
-
-// El esquema de validación se ha movido a @/lib/validations/contact-schema.ts
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import {
+  NICHES,
+  WHATSAPP_DISPLAY,
+  buildWhatsAppUrl,
+} from "@/lib/portfolio-data";
 
 export function Contact() {
-  const [status, setStatus] = useState<{
-    type: "success" | "error" | null;
-    message: string | null;
-  }>({ type: null, message: null });
+  const [serviceType, setServiceType] = useState<
+    "Landing Page" | "Web Corporativa"
+  >("Landing Page");
+  const [niche, setNiche] = useState<(typeof NICHES)[number]>(NICHES[0]);
+
+  const quoteHref = buildWhatsAppUrl(
+    `Hola Roy, quiero solicitar una muestra para una ${serviceType} enfocada en mi negocio de ${niche}.`
+  );
 
   return (
-    <section id="contact" className="container mx-auto px-6 py-24 max-w-[1280px]">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-18 items-start">
+    <section
+      id="contacto"
+      className="mx-auto max-w-6xl border-t border-gray-1 px-6 py-20 lg:py-24"
+    >
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-5">
+          <h2 className="text-[length:var(--text-heading)] font-bold leading-[1.08] tracking-[-0.025em] text-gray-5">
+            Solicita tu muestra gratis hoy
+          </h2>
+          <p className="mt-4 max-w-[44ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
+            Elige lo que necesitas y tu rubro para enviarme tu consulta lista
+            por WhatsApp. Te respondo el mismo día.
+          </p>
 
-        {/* Columna Izquierda: Info de Contacto */}
-        <div className="flex flex-col gap-8">
-          <AnimateOnScroll animation="fade-right">
-            <h2 className="text-5xl font-bold text-primary uppercase leading-tight">
-              Contacto
-            </h2>
-          </AnimateOnScroll>
+          <div className="mt-8 space-y-4 border-t border-gray-1 pt-6 text-[length:var(--text-body)]">
+            <a
+              href={`https://wa.me/51993927044`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 text-gray-5 transition-colors duration-150 hover:text-primary"
+            >
+              <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              <span className="tabular-nums font-medium">
+                WhatsApp {WHATSAPP_DISPLAY}
+              </span>
+            </a>
 
-          <AnimateOnScroll animation="fade-right" delay={100}>
-            <p className="text-gray-5 text-base font-medium leading-relaxed">
-              Gracias por visitar mi portafolio web. Espero que te haya gustado lo que has visto. Aquí puedes encontrar mis datos de contacto.
-            </p>
-          </AnimateOnScroll>
-
-          <div className="flex flex-col gap-8 mt-4">
-            {/* Item Dirección */}
-            <AnimateOnScroll animation="fade-right" delay={200}>
-              <div className="flex items-center gap-4">
-                <Icon icon="mdi:location" className="text-primary text-[32px]" />
-                <div className="flex flex-col">
-                  <p className="text-gray-5 font-bold text-base">Dirección</p>
-                  <p className="text-primary font-medium text-base">Lima, Perú</p>
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            {/* Item Celular */}
-            <AnimateOnScroll animation="fade-right" delay={300}>
-              <div className="flex items-center gap-4">
-                <Icon icon="ic:round-phone" className="text-primary text-[32px]" />
-                <div className="flex flex-col">
-                  <p className="text-gray-5 font-bold text-base">Celular</p>
-                  <p className="text-primary font-medium text-base">993 927 044</p>
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            {/* Item Correo */}
-            <AnimateOnScroll animation="fade-right" delay={400}>
-              <div className="flex items-center gap-4">
-                <Icon icon="material-symbols:mail" className="text-primary text-[32px]" />
-                <div className="flex flex-col">
-                  <p className="text-gray-5 font-bold text-base">Correo</p>
-                  <a href="mailto:contact@royandresdev.com" className="text-primary font-medium text-base hover:underline italic">
-                    contact@royandresdev.com
-                  </a>
-                </div>
-              </div>
-            </AnimateOnScroll>
+            <div className="flex items-center gap-3 text-gray-4">
+              <MapPin
+                className="size-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              <span>Lima, Perú</span>
+            </div>
           </div>
         </div>
 
-        {/* Columna Derecha: Formulario */}
-        <AnimateOnScroll delay={200} className="h-full">
-          <div className="bg-black-3 border border-gray-2 rounded-[32px] px-8 py-16 backdrop-blur-[2px] custom-shadow w-full">
-            <Formik
-              initialValues={{ nombre: "", correo: "", mensaje: "", _hp_phone: "" }}
-              validationSchema={ContactSchema}
-              onSubmit={async (values, { resetForm, setSubmitting }) => {
-                setStatus({ type: null, message: null });
-                try {
-                  const result = await sendEmail(values);
-                  if (result.success) {
-                    setStatus({ type: "success", message: "¡Mensaje enviado con éxito!" });
-                    resetForm();
-                  } else {
-                    setStatus({ type: "error", message: result.error || "Error al enviar el mensaje." });
-                  }
-                } catch (error) {
-                  setStatus({ type: "error", message: "Ocurrió un error inesperado." });
-                } finally {
-                  setSubmitting(false);
-                }
-              }}
+        <div className="lg:col-span-7 rounded-2xl border border-gray-1 bg-black-3 p-6 sm:p-8">
+          <div>
+            <p className="text-[length:var(--text-sm)] font-semibold text-gray-5">
+              1. Tipo de proyecto
+            </p>
+            <div
+              role="radiogroup"
+              aria-label="Tipo de proyecto"
+              className="mt-3 inline-flex rounded-lg border border-gray-1 bg-black-2 p-1"
             >
-              {({ isSubmitting }) => (
-                <Form className="flex flex-col gap-6 w-full">
-                  {/* Honeypot Field - Invisible para humanos */}
-                  <div className="hidden" aria-hidden="true">
-                    <Field name="_hp_phone" type="text" tabIndex="-1" autoComplete="off" />
-                  </div>
-
-                  {/* Input Nombre */}
-                  <div className="flex flex-col gap-2.5">
-                    <label htmlFor="nombre" className="text-gray-4 text-base font-semibold uppercase">
-                      Nombre
-                    </label>
-                    <Field
-                      id="nombre"
-                      name="nombre"
-                      type="text"
-                      aria-required="true"
-                      className="bg-black-2 border border-gray-2 rounded-lg h-10 px-4 text-white focus:border-primary outline-none transition-colors"
-                    />
-                    <ErrorMessage name="nombre" component="span" className="text-danger text-sm" />
-                  </div>
-
-                  {/* Input Correo */}
-                  <div className="flex flex-col gap-2.5">
-                    <label htmlFor="correo" className="text-gray-4 text-base font-semibold uppercase">
-                      Correo
-                    </label>
-                    <Field
-                      id="correo"
-                      name="correo"
-                      type="email"
-                      aria-required="true"
-                      className="bg-black-2 border border-gray-2 rounded-lg h-10 px-4 text-white focus:border-primary outline-none transition-colors"
-                    />
-                    <ErrorMessage name="correo" component="span" className="text-danger text-sm" />
-                  </div>
-
-                  {/* Input Mensaje */}
-                  <div className="flex flex-col gap-2.5">
-                    <label htmlFor="mensaje" className="text-gray-4 text-base font-semibold uppercase">
-                      Mensaje
-                    </label>
-                    <Field
-                      id="mensaje"
-                      name="mensaje"
-                      as="textarea"
-                      aria-required="true"
-                      className="bg-black-2 border border-gray-2 rounded-lg min-h-[120px] p-4 text-white focus:border-primary outline-none transition-colors resize-none"
-                    />
-                    <ErrorMessage name="mensaje" component="span" className="text-danger text-sm" />
-                  </div>
-
-                  {/* Mensaje de Estado */}
-                  {status.message && (
-                    <div
-                      role="alert"
-                      className={`p-4 rounded-lg text-sm font-medium ${status.type === "success" ? "bg-primary/10 text-primary border border-primary/20" : "bg-danger/10 text-danger border border-danger/20"
-                        }`}
-                    >
-                      {status.message}
-                    </div>
-                  )}
-
-                  {/* Botón Submit */}
+              {(["Landing Page", "Web Corporativa"] as const).map((option) => {
+                const active = serviceType === option;
+                return (
                   <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="bg-gray-1 border border-gray-2 py-4 rounded-lg custom-shadow text-gray-5 font-semibold uppercase hover:bg-gray-2 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                    key={option}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setServiceType(option)}
+                    className={`rounded-md px-4 py-2.5 text-[length:var(--text-sm)] font-semibold transition-colors duration-150 ${
+                      active
+                        ? "bg-primary text-[#0B120E]"
+                        : "text-gray-4 hover:text-gray-5"
+                    }`}
                   >
-                    {isSubmitting ? (
-                      <>
-                        <Icon icon="mdi:loading" className="animate-spin text-xl" />
-                        Enviando...
-                      </>
-                    ) : "Enviar Mensaje"}
+                    {option}
                   </button>
-                </Form>
-              )}
-            </Formik>
+                );
+              })}
+            </div>
           </div>
-        </AnimateOnScroll>
 
+          <div className="mt-7">
+            <p className="text-[length:var(--text-sm)] font-semibold text-gray-5">
+              2. Rubro de tu negocio
+            </p>
+            <div
+              role="radiogroup"
+              aria-label="Rubro de tu negocio"
+              className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+            >
+              {NICHES.map((item) => {
+                const active = niche === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setNiche(item)}
+                    className={`rounded-lg border px-4 py-3 text-left text-[length:var(--text-sm)] font-medium transition-colors duration-150 ${
+                      active
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "border-gray-1 bg-black-2 text-gray-4 hover:border-gray-2 hover:text-gray-5"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-4 border-t border-gray-1 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[length:var(--text-sm)] text-gray-4">
+              Selección:{" "}
+              <strong className="font-semibold text-gray-5">
+                {serviceType} · {niche}
+              </strong>
+            </p>
+            <a
+              href={quoteHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3.5 text-[length:var(--text-sm)] font-bold text-[#0B120E] transition-colors duration-150 hover:bg-primary/90"
+            >
+              <span>Enviar consulta por WhatsApp</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

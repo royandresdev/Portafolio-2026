@@ -1,13 +1,8 @@
 "use client";
 
-import { Icon } from "@iconify/react";
 import { useEffect } from "react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import { X } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/portfolio-data";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -16,8 +11,12 @@ interface MobileMenuProps {
   links: { id: string; label: string }[];
 }
 
-export function MobileMenu({ isOpen, onClose, activeSection, links }: MobileMenuProps) {
-  // Bloquear scroll y manejar tecla Escape
+export function MobileMenu({
+  isOpen,
+  onClose,
+  activeSection,
+  links,
+}: MobileMenuProps) {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -36,103 +35,72 @@ export function MobileMenu({ isOpen, onClose, activeSection, links }: MobileMenu
     };
   }, [isOpen, onClose]);
 
+  const ctaHref = buildWhatsAppUrl(
+    "Hola Roy, vi tu portafolio y quiero cotizar una página web para mi negocio."
+  );
+
   return (
     <>
-      {/* Overlay */}
       <div
-        className={cn(
-          "fixed inset-0 bg-black/40 backdrop-blur-[2px] z-40 transition-opacity duration-300 lg:hidden",
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        )}
+        className={`fixed inset-0 z-40 bg-black/80 backdrop-blur-sm transition-opacity duration-200 lg:hidden ${
+          isOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Sidebar Container */}
       <div
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Menú de navegación móvil"
         aria-hidden={!isOpen}
-        className={cn(
-          "fixed top-0 left-0 right-0 h-auto bg-black-3/95 backdrop-blur-md border-b border-gray-1 z-50 transition-all duration-500 ease-in-out lg:hidden flex flex-col shadow-[0_10px_30px_rgba(0,0,0,0.5)]",
-          isOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-        )}
+        className={`fixed inset-x-0 top-0 z-50 flex flex-col border-b border-[#333333] bg-[#151515] px-6 pb-8 pt-6 shadow-2xl transition-[transform,opacity] duration-200 ease-out lg:hidden ${
+          isOpen
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "-translate-y-full opacity-0 pointer-events-none"
+        }`}
       >
-        {/* Header - Close Button */}
-        <div className="flex justify-end p-6 pb-4">
+        <div className="flex justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="text-white hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-primary outline-offset-4"
+            className="p-2 text-gray-5 hover:text-primary transition-colors duration-150 rounded-md"
             aria-label="Cerrar menú"
           >
-            <Icon icon="ic:round-close" className="size-8" />
+            <X className="size-6" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Navigation Links */}
-        <nav className="flex-1 flex flex-col items-center justify-center gap-6 px-4">
-          <ul className="flex flex-col items-center gap-10">
-            {links.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  onClick={onClose}
-                  aria-current={activeSection === link.id ? "location" : undefined}
-                  className={cn(
-                    "font-bold text-base uppercase transition-colors tracking-[0.05em] focus-visible:text-primary outline-none",
-                    activeSection === link.id
-                      ? "text-primary"
-                      : "text-gray-5 hover:text-primary"
-                  )}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <nav className="mt-4 flex flex-col gap-5">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={onClose}
+              aria-current={activeSection === link.id ? "location" : undefined}
+              className={`text-lg font-medium transition-colors duration-150 ${
+                activeSection === link.id
+                  ? "text-primary"
+                  : "text-gray-5 hover:text-primary"
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
 
-        {/* Footer - Social Media */}
-        <div className="flex justify-center gap-6 p-10 pt-8">
           <a
+            href={ctaHref}
             target="_blank"
             rel="noopener noreferrer"
-            href="https://www.linkedin.com/in/royhuamanavila"
-            className="text-white hover:text-primary transition-all hover:scale-110 focus-visible:text-primary outline-none"
-            aria-label="Ir a LinkedIn"
+            onClick={onClose}
+            className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-primary px-5 py-3.5 text-[length:var(--text-body)] font-bold text-[#0B120E]"
           >
-            <Icon icon="mdi:linkedin" className="size-8" />
+            Cotizar por WhatsApp
           </a>
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://github.com/royandresdev"
-            className="text-white hover:text-primary transition-all hover:scale-110 focus-visible:text-primary outline-none"
-            aria-label="Ir a GitHub"
-          >
-            <Icon icon="mdi:github" className="size-8" />
-          </a>
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.youtube.com/@royandresdev"
-            className="text-white hover:text-primary transition-all hover:scale-110 focus-visible:text-primary outline-none"
-            aria-label="Ir a YouTube"
-          >
-            <Icon icon="mdi:youtube" className="size-8" />
-          </a>
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://www.instagram.com/royandresdev_/"
-            className="text-white hover:text-primary transition-all hover:scale-110 focus-visible:text-primary outline-none"
-            aria-label="Ir a Instagram"
-          >
-            <Icon icon="mdi:instagram" className="size-8" />
-          </a>
-        </div>
+        </nav>
       </div>
     </>
   );
