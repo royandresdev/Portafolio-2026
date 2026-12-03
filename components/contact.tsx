@@ -1,140 +1,131 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { type FormEvent, useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import {
-  NICHES,
   WHATSAPP_DISPLAY,
+  WHATSAPP_NUMBER,
   buildWhatsAppUrl,
 } from "@/lib/portfolio-data";
 
-export function Contact() {
-  const [serviceType, setServiceType] = useState<
-    "Landing Page" | "Web Corporativa"
-  >("Landing Page");
-  const [niche, setNiche] = useState<(typeof NICHES)[number]>(NICHES[0]);
+function buildContactMessage(nameRaw: string, refRaw: string): string {
+  const name = nameRaw.trim();
+  const ref = refRaw.trim();
 
-  const quoteHref = buildWhatsAppUrl(
-    `Hola Roy, quiero solicitar una muestra para una ${serviceType} enfocada en mi negocio de ${niche}.`
-  );
+  if (name && ref) {
+    return `Hola Roy, quiero pedir una muestra visual para mi negocio "${name}" (${ref}).`;
+  }
+  if (name) {
+    return `Hola Roy, quiero pedir una muestra visual para mi negocio "${name}".`;
+  }
+  if (ref) {
+    return `Hola Roy, quiero pedir una muestra visual para mi negocio (${ref}).`;
+  }
+  return "Hola Roy, vi tu portafolio y quiero pedir una muestra visual para la web de mi negocio.";
+}
+
+export function Contact() {
+  const [businessName, setBusinessName] = useState("");
+  const [businessReference, setBusinessReference] = useState("");
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const message = buildContactMessage(businessName, businessReference);
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+  }
 
   return (
     <section
       id="contacto"
       className="mx-auto max-w-6xl border-t border-gray-1 px-6 py-20 lg:py-24"
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-5">
-          <h2 className="text-[length:var(--text-heading)] font-bold leading-[1.08] tracking-[-0.025em] text-gray-5">
-            Solicita tu muestra gratis hoy
-          </h2>
-          <p className="mt-4 max-w-[44ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
-            Elige lo que necesitas y tu rubro para enviarme tu consulta lista
-            por WhatsApp. Te respondo el mismo día.
-          </p>
+      <div className="rounded-2xl border border-primary/25 bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.09),transparent_55%),#1A1D1B] p-7 sm:p-10 lg:p-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-7">
+            <h2 className="text-[length:var(--text-heading)] font-bold leading-[1.08] tracking-[-0.025em] text-gray-5">
+              Cuéntame de tu negocio y veamos cómo quedaría tu web
+            </h2>
+            <p className="mt-4 max-w-[46ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
+              Déjame el nombre de tu negocio y tus redes para revisarlos y
+              enviarte una muestra visual inicial sin compromiso.
+            </p>
 
-          <div className="mt-8 space-y-4 border-t border-gray-1 pt-6 text-[length:var(--text-body)]">
-            <a
-              href={`https://wa.me/51993927044`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 text-gray-5 transition-colors duration-150 hover:text-primary"
-            >
-              <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              <span className="tabular-nums font-medium">
-                WhatsApp {WHATSAPP_DISPLAY}
-              </span>
-            </a>
-
-            <div className="flex items-center gap-3 text-gray-4">
-              <MapPin
-                className="size-4 shrink-0 text-primary"
-                aria-hidden="true"
+            <div className="mt-8 flex items-center gap-3.5 border-t border-[#2C332F] pt-6">
+              <Image
+                src="/Avatar-Portafolio.png"
+                alt="Roy Huaman"
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-primary/40"
               />
-              <span>Lima, Perú</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 rounded-2xl border border-gray-1 bg-black-3 p-6 sm:p-8">
-          <div>
-            <p className="text-[length:var(--text-sm)] font-semibold text-gray-5">
-              1. Tipo de proyecto
-            </p>
-            <div
-              role="radiogroup"
-              aria-label="Tipo de proyecto"
-              className="mt-3 inline-flex rounded-lg border border-gray-1 bg-black-2 p-1"
-            >
-              {(["Landing Page", "Web Corporativa"] as const).map((option) => {
-                const active = serviceType === option;
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => setServiceType(option)}
-                    className={`rounded-md px-4 py-2.5 text-[length:var(--text-sm)] font-semibold transition-colors duration-150 ${
-                      active
-                        ? "bg-primary text-[#0B120E]"
-                        : "text-gray-4 hover:text-gray-5"
-                    }`}
-                  >
-                    {option}
-                  </button>
-                );
-              })}
+              <div>
+                <p className="text-[length:var(--text-sm)] font-semibold text-gray-5">
+                  Roy Huaman · Lima, Perú
+                </p>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tabular-nums text-[length:var(--text-sm)] text-gray-4 transition-colors duration-150 hover:text-primary"
+                >
+                  WhatsApp {WHATSAPP_DISPLAY} · Respuesta el mismo día
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="mt-7">
-            <p className="text-[length:var(--text-sm)] font-semibold text-gray-5">
-              2. Rubro de tu negocio
-            </p>
-            <div
-              role="radiogroup"
-              aria-label="Rubro de tu negocio"
-              className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
-            >
-              {NICHES.map((item) => {
-                const active = niche === item;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => setNiche(item)}
-                    className={`rounded-lg border px-4 py-3 text-left text-[length:var(--text-sm)] font-medium transition-colors duration-150 ${
-                      active
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-gray-1 bg-black-2 text-gray-4 hover:border-gray-2 hover:text-gray-5"
-                    }`}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <div className="lg:col-span-5 lg:border-l lg:border-[#2C332F] lg:pl-10">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label
+                  htmlFor="business-name"
+                  className="block text-[length:var(--text-sm)] font-medium text-gray-5"
+                >
+                  Nombre de tu negocio
+                </label>
+                <input
+                  id="business-name"
+                  name="businessName"
+                  type="text"
+                  autoComplete="organization"
+                  value={businessName}
+                  onChange={(event) => setBusinessName(event.target.value)}
+                  placeholder="Ej. Clínica Dental San Borja"
+                  className="mt-2 block min-h-[48px] w-full rounded-lg border border-[#333333] bg-[#151515] px-4 py-3 text-[length:var(--text-body)] text-gray-5 placeholder:text-gray-3 transition-colors duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
+                />
+              </div>
 
-          <div className="mt-8 flex flex-col gap-4 border-t border-gray-1 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[length:var(--text-sm)] text-gray-4">
-              Selección:{" "}
-              <strong className="font-semibold text-gray-5">
-                {serviceType} · {niche}
-              </strong>
-            </p>
-            <a
-              href={quoteHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3.5 text-[length:var(--text-sm)] font-bold text-[#0B120E] transition-colors duration-150 hover:bg-primary/90"
-            >
-              <span>Enviar consulta por WhatsApp</span>
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+              <div>
+                <label
+                  htmlFor="business-reference"
+                  className="block text-[length:var(--text-sm)] font-medium text-gray-5"
+                >
+                  Instagram, Facebook o rubro
+                </label>
+                <input
+                  id="business-reference"
+                  name="businessReference"
+                  type="text"
+                  value={businessReference}
+                  onChange={(event) => setBusinessReference(event.target.value)}
+                  placeholder="Ej. @tumarca o estética dental"
+                  className="mt-2 block min-h-[48px] w-full rounded-lg border border-[#333333] bg-[#151515] px-4 py-3 text-[length:var(--text-body)] text-gray-5 placeholder:text-gray-3 transition-colors duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-5 py-3.5 text-[length:var(--text-sm)] font-bold text-[#0B120E] transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1D1B] sm:px-6 sm:text-[length:var(--text-body)]"
+              >
+                <span>Pedir muestra por WhatsApp</span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </button>
+
+              <p className="text-[length:var(--text-sm)] text-gray-4">
+                Se abrirá WhatsApp con tu mensaje listo para enviar.
+              </p>
+            </form>
           </div>
         </div>
       </div>

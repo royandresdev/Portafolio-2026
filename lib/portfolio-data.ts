@@ -119,14 +119,6 @@ export const PROCESS_STEPS = [
   },
 ];
 
-export const NICHES = [
-  "Clínica / Salud",
-  "Estética / Belleza",
-  "Servicios locales",
-  "Hospedaje / Eventos",
-  "Estudio / Empresa",
-] as const;
-
 export const SOCIAL_LINKS = [
   { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}` },
   { label: "Instagram", href: "https://www.instagram.com/royandresdev_/" },
