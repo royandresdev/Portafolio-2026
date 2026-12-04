@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import {
   WHATSAPP_DISPLAY,
   WHATSAPP_NUMBER,
@@ -13,15 +13,15 @@ function buildContactMessage(nameRaw: string, refRaw: string): string {
   const ref = refRaw.trim();
 
   if (name && ref) {
-    return `Hola Roy, quiero pedir una muestra visual para mi negocio "${name}" (${ref}).`;
+    return `Hola Roy, quiero solicitar una propuesta visual para mi negocio "${name}" (${ref}).`;
   }
   if (name) {
-    return `Hola Roy, quiero pedir una muestra visual para mi negocio "${name}".`;
+    return `Hola Roy, quiero solicitar una propuesta visual para mi negocio "${name}".`;
   }
   if (ref) {
-    return `Hola Roy, quiero pedir una muestra visual para mi negocio (${ref}).`;
+    return `Hola Roy, quiero solicitar una propuesta visual para mi negocio (${ref}).`;
   }
-  return "Hola Roy, vi tu portafolio y quiero pedir una muestra visual para la web de mi negocio.";
+  return "Hola Roy, vi tu portafolio y quiero solicitar una propuesta visual para la web de mi negocio.";
 }
 
 export function Contact() {
@@ -37,123 +37,114 @@ export function Contact() {
   return (
     <section
       id="contacto"
-      className="mx-auto max-w-6xl border-t border-gray-1 px-6 py-20 lg:py-24"
+      className="bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.08),transparent_55%),#151515]"
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
-        <div className="flex flex-col gap-6 lg:col-span-5">
-          <h2 className="text-[length:var(--text-heading)] font-bold leading-[1.08] tracking-[-0.025em] text-primary">
-            Hablemos de tu proyecto
-          </h2>
-          <p className="max-w-[44ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
-            Déjame el nombre de tu negocio y tus redes para revisarlos y
-            enviarte una muestra visual inicial sin compromiso.
-          </p>
+      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            <h2 className="max-w-[416px] text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#eaeaea]">
+              ¿Te cuesta atraer clientes?
+            </h2>
+            <p className="max-w-[400px] text-[17px] leading-[27px] text-[#bdbdbd]">
+              Déjame el nombre de tu negocio y tus redes para revisarlos y
+              prepararte una propuesta visual por WhatsApp. Te respondo el mismo
+              día.
+            </p>
 
-          <div className="mt-2 flex flex-col gap-6">
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4"
-            >
-              <Phone
-                className="size-6 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <div>
-                <span className="block text-[length:var(--text-body)] font-bold text-gray-5">
-                  WhatsApp
+            <div className="mt-1 max-w-[416px] space-y-3 border-t border-[#333333] pt-5">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-[16px] font-medium text-[#eaeaea] transition-colors duration-150 hover:text-[#00ff99]"
+              >
+                <Phone
+                  className="size-4 shrink-0 text-[#00ff99]"
+                  aria-hidden="true"
+                />
+                <span className="tabular-nums">
+                  WhatsApp {WHATSAPP_DISPLAY}
                 </span>
-                <span className="block tabular-nums text-[length:var(--text-body)] font-medium text-primary transition-colors duration-150 group-hover:underline">
-                  {WHATSAPP_DISPLAY}
-                </span>
-              </div>
-            </a>
+              </a>
 
-            <div className="flex items-center gap-4">
-              <MapPin
-                className="size-6 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-[length:var(--text-body)] font-bold text-gray-5">
-                  Ubicación
-                </p>
-                <p className="text-[length:var(--text-body)] font-medium text-primary">
-                  Lima, Perú
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <Clock
-                className="size-6 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-[length:var(--text-body)] font-bold text-gray-5">
-                  Respuesta
-                </p>
-                <p className="text-[length:var(--text-body)] font-medium text-gray-4">
-                  El mismo día · Muestra sin adelanto
-                </p>
+              <div className="flex items-center gap-3 text-[16px] text-[#bdbdbd]">
+                <MapPin
+                  className="size-4 shrink-0 text-[#00ff99]"
+                  aria-hidden="true"
+                />
+                <span>Lima, Perú</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="lg:col-span-7">
-          <div className="rounded-3xl border border-[#333333] bg-[#1C1C1C] p-7 custom-shadow sm:p-10">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              <div>
-                <label
-                  htmlFor="business-name"
-                  className="block text-[length:var(--text-sm)] font-semibold text-gray-4"
-                >
-                  Nombre de tu negocio
-                </label>
-                <input
-                  id="business-name"
-                  name="businessName"
-                  type="text"
-                  autoComplete="organization"
-                  value={businessName}
-                  onChange={(event) => setBusinessName(event.target.value)}
-                  placeholder="Ej. Clínica Dental San Borja"
-                  className="mt-2 block min-h-[48px] w-full rounded-lg border border-[#4F4F4F] bg-[#151515] px-4 py-3 text-[length:var(--text-body)] text-gray-5 placeholder:text-gray-3 transition-colors duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="business-reference"
-                  className="block text-[length:var(--text-sm)] font-semibold text-gray-4"
-                >
-                  Instagram, Facebook o rubro
-                </label>
-                <input
-                  id="business-reference"
-                  name="businessReference"
-                  type="text"
-                  value={businessReference}
-                  onChange={(event) => setBusinessReference(event.target.value)}
-                  placeholder="Ej. @tumarca o estética dental"
-                  className="mt-2 block min-h-[48px] w-full rounded-lg border border-[#4F4F4F] bg-[#151515] px-4 py-3 text-[length:var(--text-body)] text-gray-5 placeholder:text-gray-3 transition-colors duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="mt-1 inline-flex min-h-[52px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-5 py-3.5 text-[length:var(--text-sm)] font-bold text-[#0B120E] transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1C1C] sm:px-6 sm:text-[length:var(--text-body)]"
+          <div className="lg:col-span-6">
+            <div className="rounded-none border border-[#333333] bg-[#1c1c1c] p-7 shadow-[0_4px_16px_rgba(0,0,0,0.28)] sm:p-10">
+              <form
+                onSubmit={handleSubmit}
+                aria-label="Solicitar propuesta por WhatsApp"
+                className="flex flex-col gap-6"
               >
-                <span>Pedir muestra por WhatsApp</span>
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </button>
+                <div>
+                  <label
+                    htmlFor="business-name"
+                    className="block text-[14px] font-semibold leading-[21px] text-[#bdbdbd]"
+                  >
+                    Nombre de tu negocio
+                  </label>
+                  <input
+                    id="business-name"
+                    name="businessName"
+                    type="text"
+                    autoComplete="organization"
+                    enterKeyHint="next"
+                    value={businessName}
+                    onChange={(event) => setBusinessName(event.target.value)}
+                    placeholder="Ej. Clínica Dental San Borja"
+                    className="mt-2 block min-h-[48px] w-full rounded-lg border border-[#4f4f4f] bg-[#151515] px-4 py-3 text-[16px] text-[#eaeaea] placeholder:text-[#828282] transition-colors duration-150 focus:border-[#00ff99] focus:outline-none focus:ring-2 focus:ring-[#00ff99]/25"
+                  />
+                </div>
 
-              <p className="text-[length:var(--text-sm)] text-gray-4">
-                Se abrirá WhatsApp con tu mensaje listo para enviar.
-              </p>
-            </form>
+                <div>
+                  <label
+                    htmlFor="business-reference"
+                    className="block text-[14px] font-semibold leading-[21px] text-[#bdbdbd]"
+                  >
+                    Instagram, Facebook o rubro
+                  </label>
+                  <input
+                    id="business-reference"
+                    name="businessReference"
+                    type="text"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="send"
+                    value={businessReference}
+                    onChange={(event) =>
+                      setBusinessReference(event.target.value)
+                    }
+                    placeholder="Ej. @tumarca o estética dental"
+                    className="mt-2 block min-h-[48px] w-full rounded-lg border border-[#4f4f4f] bg-[#151515] px-4 py-3 text-[16px] text-[#eaeaea] placeholder:text-[#828282] transition-colors duration-150 focus:border-[#00ff99] focus:outline-none focus:ring-2 focus:ring-[#00ff99]/25"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  aria-describedby="contact-whatsapp-hint"
+                  className="mt-1 inline-flex min-h-[52px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#00ff99] px-4 py-3.5 text-[13.5px] font-bold text-[#0b120e] transition-colors duration-150 hover:bg-[#00ff99]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff99] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1c1c] sm:gap-2 sm:px-6 sm:text-[16px]"
+                >
+                  <span>Solicitar propuesta por WhatsApp</span>
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </button>
+
+                <p
+                  id="contact-whatsapp-hint"
+                  className="text-[14px] leading-[21px] text-[#bdbdbd]"
+                >
+                  Se abrirá WhatsApp con tu mensaje listo para enviar.
+                </p>
+              </form>
+            </div>
           </div>
         </div>
       </div>

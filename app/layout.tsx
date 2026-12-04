@@ -31,7 +31,7 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   display: "swap",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export default function RootLayout({

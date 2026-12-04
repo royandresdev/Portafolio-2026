@@ -4,54 +4,48 @@ import { buildWhatsAppUrl } from "@/lib/portfolio-data";
 
 export function Hero() {
   const heroCtaHref = buildWhatsAppUrl(
-    "Hola Roy, quiero pedir una muestra visual gratis para la web de mi negocio."
+    "Hola Roy, vi tu portafolio y quiero iniciar el proyecto web de mi negocio."
   );
 
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[88dvh] items-center justify-center overflow-hidden px-6 pb-20 pt-32"
+      className="relative flex min-h-[92dvh] items-center overflow-hidden bg-[#151515] pb-20 pt-28"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,rgba(0,255,153,0.12),transparent_65%)]"
+      <Image
+        src="/hero/hero-studio.png"
+        alt=""
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="pointer-events-none object-cover object-center"
       />
 
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-        <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-gray-5">
-          Páginas web rápidas que convierten tus anuncios en clientes
-        </h1>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(10,16,18,0.68)_0%,rgba(10,16,18,0.34)_52%,rgba(10,16,18,0.1)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(15,15,15,0.45)_0%,transparent_22%)]"
+      />
 
-        <p className="mt-6 max-w-[46ch] text-[length:var(--text-body)] leading-relaxed text-gray-4">
-          Diseño y desarrollo sitios a medida que cargan al instante en celular
-          y llevan clientes directo a tu WhatsApp.
-        </p>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
+        <div className="flex max-w-[728px] flex-col items-start gap-8">
+          <h1 className="text-[clamp(2.5rem,5.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#eaeaea]">
+            Webs rápidas que convierten anuncios en clientes.
+          </h1>
 
-        <div className="mt-9">
           <a
             href={heroCtaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-4 text-[length:var(--text-body)] font-bold text-[#0B120E] transition-colors duration-150 hover:bg-primary/90"
+            className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-[#00ff99] px-7 py-4 text-[16px] font-bold text-[#0b120e] transition-colors duration-150 hover:bg-[#00ff99]/90 focus-visible:outline-2 focus-visible:outline-[#00ff99] focus-visible:outline-offset-4"
           >
-            <span>Pedir muestra gratis por WhatsApp</span>
+            <span>Iniciar mi proyecto</span>
             <ArrowUpRight className="size-5" aria-hidden="true" />
           </a>
-        </div>
-
-        <div className="mt-10 flex items-center gap-3.5 text-left">
-          <Image
-            src="/Avatar-Portafolio.png"
-            alt="Roy Huaman"
-            width={44}
-            height={44}
-            priority
-            className="h-11 w-11 rounded-full object-cover ring-1 ring-primary/40"
-          />
-          <p className="text-[length:var(--text-sm)] text-gray-4">
-            <strong className="font-semibold text-gray-5">Roy Huaman</strong> ·
-            Desarrollo web en Lima, Perú
-          </p>
         </div>
       </div>
     </section>

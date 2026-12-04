@@ -8,7 +8,7 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   activeSection: string;
-  links: { id: string; label: string }[];
+  links: readonly { readonly id: string; readonly label: string }[];
 }
 
 export function MobileMenu({
@@ -44,8 +44,8 @@ export function MobileMenu({
       <div
         className={`fixed inset-0 z-40 bg-black/80 backdrop-blur-sm transition-opacity duration-200 lg:hidden ${
           isOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
         }`}
         onClick={onClose}
         aria-hidden="true"
@@ -59,15 +59,15 @@ export function MobileMenu({
         aria-hidden={!isOpen}
         className={`fixed inset-x-0 top-0 z-50 flex flex-col border-b border-[#333333] bg-[#151515] px-6 pb-8 pt-6 shadow-2xl transition-[transform,opacity] duration-200 ease-out lg:hidden ${
           isOpen
-            ? "translate-y-0 opacity-100 pointer-events-auto"
-            : "-translate-y-full opacity-0 pointer-events-none"
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-full opacity-0"
         }`}
       >
         <div className="flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-gray-5 hover:text-primary transition-colors duration-150 rounded-md"
+            className="rounded-md p-2 text-gray-5 transition-colors duration-150 hover:text-primary"
             aria-label="Cerrar menú"
           >
             <X className="size-6" aria-hidden="true" />
@@ -96,7 +96,7 @@ export function MobileMenu({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-primary px-5 py-3.5 text-[length:var(--text-body)] font-bold text-[#0B120E]"
+            className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-primary px-5 py-3.5 text-[length:var(--text-body)] font-bold text-[#0b120e]"
           >
             Cotizar por WhatsApp
           </a>

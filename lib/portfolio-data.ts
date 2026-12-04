@@ -5,6 +5,13 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+export const NAV_LINKS = [
+  { id: "proceso", label: "Proceso" },
+  { id: "proyectos", label: "Proyectos" },
+  { id: "servicios", label: "Servicios" },
+  { id: "contacto", label: "Contacto" },
+] as const;
+
 export interface LiveDemo {
   id: string;
   name: string;
@@ -23,7 +30,7 @@ export const LIVE_DEMOS: LiveDemo[] = [
     outcome:
       "Catálogo filtrable de promociones, respaldo de médicos colegiados y selector de sedes conectado directo a WhatsApp.",
     url: "https://demo-aurea-derm.vercel.app",
-    image: "/demos/demo-aurea.jpg",
+    image: "/demos/aurea-derm-screen.png",
     imageAlt: "Vista de demo web para clínica estética Aurea Derm",
   },
   {
@@ -33,7 +40,7 @@ export const LIVE_DEMOS: LiveDemo[] = [
     outcome:
       "Especialidades interactivas, packs de higiene por edad y enfoque cercano diseñado para dar tranquilidad a los padres.",
     url: "https://demo-sonrisa-kids.vercel.app",
-    image: "/demos/demo-sonrisa.jpg",
+    image: "/demos/sonrisa-kids-screen.png",
     imageAlt: "Vista de demo web para clínica odontopediátrica Sonrisa Kids",
   },
   {
@@ -43,8 +50,55 @@ export const LIVE_DEMOS: LiveDemo[] = [
     outcome:
       "Selector de Estadía Privada o Eventos, galería de espacios y cotización inmediata con fecha tentativa por WhatsApp.",
     url: "https://demo-villa-sol.vercel.app",
-    image: "/demos/demo-villa.jpg",
+    image: "/demos/villa-sol-screen.png",
     imageAlt: "Vista de demo web para casa de campo Villa Sol Cieneguilla",
+  },
+];
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+  previewLabel: string;
+  previewImage: string;
+  previewAlt: string;
+  showUrlBar: boolean;
+  staticProgress: string;
+}
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: "Paso 1",
+    title: "Propuesta visual sin adelanto",
+    description:
+      "Revisamos tu negocio y tus anuncios actuales para armarte una propuesta visual inicial antes de pedirte cualquier pago.",
+    previewLabel: "Propuesta",
+    previewImage: "/process/step-propuesta.png",
+    previewAlt: "Vista de propuesta visual inicial de un sitio web",
+    showUrlBar: false,
+    staticProgress: "33%",
+  },
+  {
+    step: "Paso 2",
+    title: "Revisión y ajustes a medida",
+    description:
+      "Afinamos textos y diseño contigo; al aprobarla, abonas el 50%.",
+    previewLabel: "Ajustes",
+    previewImage: "/process/step-ajustes.png",
+    previewAlt: "Vista de sitio web refinado tras los ajustes con el cliente",
+    showUrlBar: false,
+    staticProgress: "66%",
+  },
+  {
+    step: "Paso 3",
+    title: "Publicación y control total",
+    description:
+      "Entregamos tu web publicada sin suscripciones mensuales obligatorias. Puedes pedir un panel editable o ajustes rápidos cuando lo necesites.",
+    previewLabel: "Publicado",
+    previewImage: "/process/step-ajustes.png",
+    previewAlt: "Vista del sitio web publicado en línea con certificado SSL",
+    showUrlBar: true,
+    staticProgress: "100%",
   },
 ];
 
@@ -52,10 +106,10 @@ export interface ServicePlan {
   id: "landing" | "corporativa";
   label: string;
   price: string;
-  billingNote: string;
+  metaLines: [string, string, string];
   summary: string;
-  idealFor: string;
   deliverables: string[];
+  ctaLabel: string;
   whatsappMessage: string;
 }
 
@@ -63,59 +117,34 @@ export const SERVICE_PLANS: ServicePlan[] = [
   {
     id: "landing",
     label: "Landing Page",
-    price: "Desde S/ 350",
-    billingNote: "Pago único, sin mensualidades",
+    price: "S/ 350",
+    metaLines: ["Desde", "Pago único", "Sin mensualidades"],
     summary:
-      "Una sola vista estratégica pensada para que tus anuncios de Meta Ads, TikTok o Google se conviertan en consultas reales por WhatsApp.",
-    idealFor: "Ideal para promociones activas, clínicas, consultorios y servicios locales.",
+      "Una página para convertir tus anuncios en consultas por WhatsApp.",
     deliverables: [
-      "Diseño personalizado adaptado a tu marca y fotos",
-      "Carga instantánea en celular con arquitectura limpia",
-      "Botones directos a WhatsApp con mensaje prellenado",
-      "Secciones clave de servicios, confianza, ubicación y preguntas",
-      "Publicación en línea con certificado SSL en pocos días",
+      "Diseño a tu medida",
+      "Carga rápida en celulares",
+      "WhatsApp y certificado SSL",
     ],
+    ctaLabel: "Solicitar propuesta",
     whatsappMessage:
-      "Hola Roy, vi tu portafolio y quiero solicitar una muestra para una Landing Page (desde S/ 350).",
+      "Hola Roy, vi tu portafolio y quiero solicitar una propuesta para una Landing Page (desde S/ 350).",
   },
   {
     id: "corporativa",
     label: "Web Corporativa",
-    price: "Desde S/ 650",
-    billingNote: "Pago único, sin mensualidades",
+    price: "S/ 650",
+    metaLines: ["Desde", "Pago único", "Sin mensualidades"],
     summary:
-      "Sitio web completo y escalable con múltiples secciones para posicionar tu empresa con autoridad y mostrar todo tu catálogo.",
-    idealFor: "Ideal para clínicas con varias especialidades, estudios y empresas consolidadas.",
+      "Un sitio con varias secciones para presentar tu empresa y servicios.",
     deliverables: [
-      "Arquitectura completa con múltiples secciones o vistas",
-      "Optimización SEO base para aparecer en Google",
-      "Integración con WhatsApp, redes sociales y Google Maps",
-      "Opción de panel simple editable o soporte rápido sin ataduras",
-      "Código limpio y rápido, 100% de tu propiedad",
+      "Múltiples secciones",
+      "SEO básico en Google",
+      "WhatsApp, redes y Maps",
     ],
+    ctaLabel: "Cotizar sitio web",
     whatsappMessage:
-      "Hola Roy, vi tu portafolio y quiero cotizar una Web Corporativa a medida para mi empresa.",
-  },
-];
-
-export const PROCESS_STEPS = [
-  {
-    step: "1",
-    title: "Muestra previa sin adelanto",
-    description:
-      "Revisamos tu negocio y tus anuncios actuales para armarte una propuesta visual inicial antes de pedirte cualquier pago.",
-  },
-  {
-    step: "2",
-    title: "Ajustes hasta aprobarla",
-    description:
-      "Recién cuando ves cómo funciona en tu celular y te convence, abonas el 50% para afinar textos, fotos y enlaces.",
-  },
-  {
-    step: "3",
-    title: "Publicación y control total",
-    description:
-      "Entregamos tu web publicada sin suscripciones mensuales obligatorias. Puedes pedir un panel editable para cambiar precios o contar con ajustes rápidos cuando lo necesites.",
+      "Hola Roy, vi tu portafolio y quiero cotizar una Web Corporativa (desde S/ 650) para mi empresa.",
   },
 ];
 
