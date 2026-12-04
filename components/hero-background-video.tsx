@@ -77,6 +77,13 @@ export function HeroBackgroundVideo() {
     const video = videoRef.current;
     if (!shouldLoad || !video) return;
 
+    video.muted = true;
+    video.defaultMuted = true;
+
+    if (video.readyState >= 2) {
+      setIsReady(true);
+    }
+
     if (isInView && !isUserPaused) {
       video.play().catch(() => {});
     } else {
