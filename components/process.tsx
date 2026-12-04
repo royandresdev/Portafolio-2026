@@ -38,7 +38,7 @@ export function Process() {
     <section id="proceso" className="bg-[#f2f2f0] text-[#242622]">
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
         <div
-          className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center lg:gap-12"
+          className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start lg:gap-12"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
@@ -83,7 +83,9 @@ export function Process() {
                         aria-expanded={isActive}
                         aria-controls={`process-panel-${index}`}
                         onClick={() => handleSelectStep(index)}
-                        className="flex w-full items-start gap-6 p-6 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#00764b]"
+                        className={`flex w-full items-start gap-6 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#00764b] ${
+                          isActive ? "px-6 pt-6 pb-1.5" : "p-6"
+                        }`}
                       >
                         <span
                           className={`w-16 shrink-0 pt-[3px] text-[13px] font-bold leading-[21px] ${
