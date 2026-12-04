@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/portfolio-data";
+import { HeroBackgroundVideo } from "./hero-background-video";
 
 export function Hero() {
   const heroCtaHref = buildWhatsAppUrl(
@@ -13,7 +14,7 @@ export function Hero() {
       className="relative flex min-h-dvh items-center overflow-hidden bg-[#151515] pb-20 pt-28"
     >
       <Image
-        src="/hero/hero-studio.png"
+        src="/hero/hero-poster.jpg"
         alt=""
         fill
         priority
@@ -21,6 +22,8 @@ export function Hero() {
         sizes="100vw"
         className="pointer-events-none object-cover object-center"
       />
+
+      <HeroBackgroundVideo />
 
       <div
         aria-hidden="true"
