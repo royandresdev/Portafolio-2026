@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[92dvh] items-center overflow-hidden bg-[#151515] pb-20 pt-28"
+      className="relative flex min-h-dvh items-center overflow-hidden bg-[#151515] pb-20 pt-28"
     >
       <Image
         src="/hero/hero-studio.png"
