@@ -1,12 +1,16 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { SERVICE_PLANS, buildWhatsAppUrl } from "@/lib/portfolio-data";
+import { AnimateOnScroll } from "./animate-on-scroll";
 
 export function Skills() {
   return (
     <div className="border-t border-[#333333] bg-[#1B1B1B]">
       <section id="servicios" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-stretch lg:justify-between lg:gap-12">
-          <div className="flex flex-1 flex-col justify-between gap-10 lg:max-w-[380px]">
+          <AnimateOnScroll
+            animation="fade-up"
+            className="flex flex-1 flex-col justify-between gap-10 lg:max-w-[380px]"
+          >
             <h2 className="text-[clamp(2.25rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#eaeaea]">
               Elige el formato ideal para tu negocio
             </h2>
@@ -20,21 +24,26 @@ export function Skills() {
                 la web queda publicada y lista para recibir tráfico.
               </p>
             </div>
-          </div>
+          </AnimateOnScroll>
 
           <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:w-[660px] lg:shrink-0">
-            {SERVICE_PLANS.map((plan) => {
+            {SERVICE_PLANS.map((plan, index) => {
               const isHighlighted = plan.id === "landing";
 
               return (
-                <article
+                <AnimateOnScroll
                   key={plan.id}
-                  className={
-                    isHighlighted
-                      ? "flex min-h-[480px] flex-col rounded-none border border-[#00ff99]/45 border-t-2 border-t-[#00ff99] bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.1),transparent_60%),#1A211E] px-5 py-6 lg:min-h-[540px]"
-                      : "flex min-h-[480px] flex-col rounded-none border border-[#333333] bg-[#1c1c1c] px-5 py-6 lg:min-h-[540px]"
-                  }
+                  animation="fade-up"
+                  delay={index * 130}
+                  className="h-full"
                 >
+                  <article
+                    className={
+                      isHighlighted
+                        ? "flex h-full min-h-[480px] flex-col rounded-none border border-[#00ff99]/45 border-t-2 border-t-[#00ff99] bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.1),transparent_60%),#1A211E] px-5 py-6 lg:min-h-[540px]"
+                        : "flex h-full min-h-[480px] flex-col rounded-none border border-[#333333] bg-[#1c1c1c] px-5 py-6 lg:min-h-[540px]"
+                    }
+                  >
                   <h3 className="text-[14px] font-bold leading-[23px] tracking-[-0.02em] text-[#eaeaea]">
                     {plan.label}
                   </h3>
@@ -96,7 +105,8 @@ export function Skills() {
                       <ArrowUpRight className="size-4" aria-hidden="true" />
                     </a>
                   </div>
-                </article>
+                  </article>
+                </AnimateOnScroll>
               );
             })}
           </div>

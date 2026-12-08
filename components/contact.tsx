@@ -7,6 +7,7 @@ import {
   WHATSAPP_NUMBER,
   buildWhatsAppUrl,
 } from "@/lib/portfolio-data";
+import { AnimateOnScroll } from "./animate-on-scroll";
 
 function buildContactMessage(nameRaw: string, refRaw: string): string {
   const name = nameRaw.trim();
@@ -37,11 +38,14 @@ export function Contact() {
   return (
     <section
       id="contacto"
-      className="bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.08),transparent_55%),#151515]"
+      className="overflow-x-clip bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.08),transparent_55%),#151515]"
     >
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="flex flex-col gap-5 lg:col-span-6">
+          <AnimateOnScroll
+            animation="fade-up"
+            className="flex flex-col gap-5 lg:col-span-6"
+          >
             <h2 className="max-w-[416px] text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#eaeaea]">
               ¿Te cuesta atraer clientes?
             </h2>
@@ -75,9 +79,13 @@ export function Contact() {
                 <span>Lima, Perú</span>
               </div>
             </div>
-          </div>
+          </AnimateOnScroll>
 
-          <div className="lg:col-span-6">
+          <AnimateOnScroll
+            animation="fade-left"
+            delay={120}
+            className="lg:col-span-6"
+          >
             <div className="rounded-none border border-[#333333] bg-[#1c1c1c] p-7 shadow-[0_4px_16px_rgba(0,0,0,0.28)] sm:p-10">
               <form
                 onSubmit={handleSubmit}
@@ -145,7 +153,7 @@ export function Contact() {
                 </p>
               </form>
             </div>
-          </div>
+          </AnimateOnScroll>
         </div>
       </div>
     </section>

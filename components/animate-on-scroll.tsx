@@ -6,7 +6,7 @@ interface AnimateOnScrollProps {
   children: React.ReactNode
   className?: string
   delay?: number
-  animation?: 'fade-up' | 'fade-right'
+  animation?: 'fade-up' | 'fade-left' | 'fade-right' | 'scale-up'
 }
 
 export function AnimateOnScroll({
@@ -21,6 +21,14 @@ export function AnimateOnScroll({
     const el = ref.current
     if (!el) return
 
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
+      el.classList.add('in-view')
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -29,8 +37,8 @@ export function AnimateOnScroll({
         }
       },
       {
-        threshold: 0.15,
-        rootMargin: '0px 0px -60px 0px', // dispara cuando el elemento ya entró 60px al viewport
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
       }
     )
 

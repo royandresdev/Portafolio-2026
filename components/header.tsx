@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS, buildWhatsAppUrl } from "@/lib/portfolio-data";
 import { MobileMenu } from "./mobile-menu";
 
@@ -10,11 +10,28 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const supportsScrollTimeline =
+      typeof CSS !== "undefined" &&
+      CSS.supports("animation-timeline", "scroll()");
+    const allowMotion = window.matchMedia(
+      "(prefers-reduced-motion: no-preference)"
+    ).matches;
+
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 28);
+
+      if (!supportsScrollTimeline && allowMotion && progressRef.current) {
+        const scrollable =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress =
+          scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+
       if (y < 140) {
         setActiveSection("");
         return;
@@ -119,6 +136,12 @@ export function Header() {
           )}
         </button>
       </header>
+
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="scroll-progress-bar pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#00ff99] shadow-[0_0_10px_rgba(0,255,153,0.45)]"
+      />
 
       <MobileMenu
         isOpen={isMenuOpen}

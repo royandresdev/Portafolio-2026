@@ -36,7 +36,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
         <div className="flex max-w-[728px] flex-col items-start gap-8">
-          <h1 className="text-[clamp(2.5rem,5.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#eaeaea]">
+          <h1 className="hero-enter hero-delay-1 text-[clamp(2.5rem,5.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#eaeaea]">
             Webs rápidas que convierten anuncios en clientes.
           </h1>
 
@@ -44,10 +44,13 @@ export function Hero() {
             href={heroCtaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-[#00ff99] px-7 py-4 text-[16px] font-bold text-[#0b120e] transition-colors duration-150 hover:bg-[#00ff99]/90 focus-visible:outline-2 focus-visible:outline-[#00ff99] focus-visible:outline-offset-4"
+            className="group hero-enter hero-delay-2 inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-[#00ff99] px-7 py-4 text-[16px] font-bold text-[#0b120e] transition-colors duration-150 hover:bg-[#00ff99]/90 focus-visible:outline-2 focus-visible:outline-[#00ff99] focus-visible:outline-offset-4"
           >
             <span>Iniciar mi proyecto</span>
-            <ArrowUpRight className="size-5" aria-hidden="true" />
+            <ArrowUpRight
+              className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>

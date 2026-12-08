@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PROCESS_STEPS } from "@/lib/portfolio-data";
+import { AnimateOnScroll } from "./animate-on-scroll";
 
 export function Process() {
   const [activeIndex, setActiveIndex] = useState(1);
@@ -35,7 +36,7 @@ export function Process() {
   }
 
   return (
-    <section id="proceso" className="bg-[#f2f2f0] text-[#242622]">
+    <section id="proceso" className="overflow-x-clip bg-[#f2f2f0] text-[#242622]">
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
         <div
           className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start lg:gap-12"
@@ -45,15 +46,22 @@ export function Process() {
           onBlur={() => setIsPaused(false)}
         >
           <div className="flex flex-col items-start">
-            <h2 className="text-[clamp(2rem,3.4vw,2.625rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#242622]">
-              Trabajamos sin riesgo para tu inversión
-            </h2>
-            <p className="mt-4 max-w-[52ch] text-[16px] leading-[26px] text-[#50534d]">
-              Un proceso directo pensado para dueños de negocio que necesitan
-              resultados rápidos sin trámites técnicos.
-            </p>
+            <AnimateOnScroll animation="fade-up">
+              <h2 className="text-[clamp(2rem,3.4vw,2.625rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#242622]">
+                Trabajamos sin riesgo para tu inversión
+              </h2>
+              <p className="mt-4 max-w-[52ch] text-[16px] leading-[26px] text-[#50534d]">
+                Un proceso directo pensado para dueños de negocio que necesitan
+                resultados rápidos sin trámites técnicos.
+              </p>
+            </AnimateOnScroll>
 
-            <div className="mt-10 w-full border border-dashed border-[#d1d6d4] bg-white lg:mt-12">
+            <AnimateOnScroll
+              animation="fade-up"
+              delay={100}
+              className="mt-10 w-full lg:mt-12"
+            >
+              <div className="w-full border border-dashed border-[#d1d6d4] bg-white">
               {PROCESS_STEPS.map((item, index) => {
                 const isActive = index === activeIndex;
                 const activeBorderClass =
@@ -132,44 +140,47 @@ export function Process() {
                   </div>
                 );
               })}
-            </div>
-          </div>
-
-          <div
-            className="relative flex h-[440px] w-full flex-col items-center gap-4 overflow-hidden border border-dashed border-[#d1d6d4] bg-[#f8f9f8] pb-6 sm:h-[550px]"
-            style={{
-              backgroundImage: 'url("/process/grid-pattern.png")',
-              backgroundSize: "108px 108px",
-            }}
-          >
-            <div className="flex h-[28px] w-full shrink-0 items-center border-b border-dashed border-[#d1d6d4] bg-white px-6 sm:px-8">
-              <span className="text-[12px] tracking-[-0.04em] text-[#515e57]/60">
-                {activeStep.previewLabel}
-              </span>
-            </div>
-
-            {activeStep.showUrlBar && (
-              <div className="flex items-center gap-1.5 rounded-full border border-[#d1d6d4] bg-white/90 px-3 py-1 text-[11px] leading-4 text-[#404d45]">
-                <Lock
-                  className="size-3 shrink-0 text-[#2cb366]"
-                  aria-hidden="true"
-                />
-                <span>https://www.estudio.com</span>
               </div>
-            )}
-
-            <div className="relative w-[89%] max-w-[469px] flex-1 overflow-hidden">
-              <Image
-                key={`${activeStep.previewLabel}-${activeStep.previewImage}`}
-                src={activeStep.previewImage}
-                alt={activeStep.previewAlt}
-                width={469}
-                height={822}
-                loading="lazy"
-                className="h-auto w-full object-contain object-top"
-              />
-            </div>
+            </AnimateOnScroll>
           </div>
+
+          <AnimateOnScroll animation="fade-left" delay={160}>
+            <div
+              className="relative flex h-[440px] w-full flex-col items-center gap-4 overflow-hidden border border-dashed border-[#d1d6d4] bg-[#f8f9f8] pb-6 sm:h-[550px]"
+              style={{
+                backgroundImage: 'url("/process/grid-pattern.png")',
+                backgroundSize: "108px 108px",
+              }}
+            >
+              <div className="flex h-[28px] w-full shrink-0 items-center border-b border-dashed border-[#d1d6d4] bg-white px-6 sm:px-8">
+                <span className="text-[12px] tracking-[-0.04em] text-[#515e57]/60">
+                  {activeStep.previewLabel}
+                </span>
+              </div>
+
+              {activeStep.showUrlBar && (
+                <div className="flex items-center gap-1.5 rounded-full border border-[#d1d6d4] bg-white/90 px-3 py-1 text-[11px] leading-4 text-[#404d45]">
+                  <Lock
+                    className="size-3 shrink-0 text-[#2cb366]"
+                    aria-hidden="true"
+                  />
+                  <span>https://www.estudio.com</span>
+                </div>
+              )}
+
+              <div className="relative w-[89%] max-w-[469px] flex-1 overflow-hidden">
+                <Image
+                  key={`${activeStep.previewLabel}-${activeStep.previewImage}`}
+                  src={activeStep.previewImage}
+                  alt={activeStep.previewAlt}
+                  width={469}
+                  height={822}
+                  loading="lazy"
+                  className="animate-preview-enter h-auto w-full object-contain object-top"
+                />
+              </div>
+            </div>
+          </AnimateOnScroll>
         </div>
       </div>
     </section>

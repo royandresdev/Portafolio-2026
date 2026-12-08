@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/portfolio-data";
+import { AnimateOnScroll } from "./animate-on-scroll";
 
 export default function Footer() {
   return (
     <footer className="border-t border-[#333333] bg-[#151515] py-14">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+        <AnimateOnScroll animation="fade-up">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
           <div className="flex items-start gap-4">
             <Image
               src="/Logo.svg"
@@ -66,9 +68,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-[#333333] pt-6 text-[14px] leading-[21px] text-[#bdbdbd]">
-          <p>© 2026 royandresdev · Lima, Perú</p>
-        </div>
+          <div className="mt-12 border-t border-[#333333] pt-6 text-[14px] leading-[21px] text-[#bdbdbd]">
+            <p>© 2026 royandresdev · Lima, Perú</p>
+          </div>
+        </AnimateOnScroll>
       </div>
     </footer>
   );

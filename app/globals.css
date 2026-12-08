@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
@@ -67,7 +66,127 @@ html {
 
 .animate-process-bar {
   transform-origin: left center;
-  animation: process-bar 6s linear forwards;
+}
+
+.scroll-progress-bar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .animate-process-bar {
+    animation: process-bar 6s linear forwards;
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-enter {
+    animation: hero-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-delay-1 {
+    animation-delay: 60ms;
+  }
+
+  .hero-delay-2 {
+    animation-delay: 180ms;
+  }
+
+  @keyframes preview-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-preview-enter {
+    animation: preview-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .scroll-animate {
+    opacity: 0;
+    transition:
+      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .scroll-animate.fade-up {
+    transform: translateY(24px);
+  }
+
+  .scroll-animate.fade-left {
+    transform: translateX(24px);
+  }
+
+  .scroll-animate.fade-right {
+    transform: translateX(-24px);
+  }
+
+  .scroll-animate.scale-up {
+    transform: scale(0.97);
+  }
+
+  .scroll-animate.in-view {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .scroll-progress-bar {
+    display: block;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes scroll-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: scroll-progress-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scroll-media-settle {
+      from {
+        transform: scale(1.06);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .scroll-view-media {
+      animation: scroll-media-settle auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
 }
 
 button {
@@ -82,18 +201,4 @@ input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px #151515 inset !important;
   -webkit-text-fill-color: #eaeaea !important;
   transition: background-color 5000s ease-in-out 0s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
