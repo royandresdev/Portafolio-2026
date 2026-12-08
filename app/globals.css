@@ -290,13 +290,6 @@ html {
 
   .project-card-image {
     transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-
-  .project-card-accent {
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .project-card-corner {
@@ -326,10 +319,6 @@ html {
       transform: scale(1.05);
     }
 
-    .project-card:hover .project-card-accent {
-      transform: scaleX(1);
-    }
-
     .project-card:hover .project-card-corner {
       opacity: 1;
       transform: translate(0, 0) scale(1);
@@ -350,10 +339,6 @@ html {
 
   .project-card:focus-within .project-card-image {
     transform: scale(1.05);
-  }
-
-  .project-card:focus-within .project-card-accent {
-    transform: scaleX(1);
   }
 
   .project-card:focus-within .project-card-corner {

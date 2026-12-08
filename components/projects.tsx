@@ -28,31 +28,33 @@ export function Projects() {
               className="h-full"
             >
               <article className="project-card group relative flex h-full flex-col">
-                <div className="relative aspect-[16/10] w-full overflow-hidden border border-dashed border-[#bdbdbd]/60 bg-white transition-[border-color,box-shadow] duration-300 ease-out group-hover:border-[#007347]/70 group-hover:shadow-[0_18px_36px_-18px_rgba(0,115,71,0.28)] group-focus-within:border-[#007347]/70 group-focus-within:shadow-[0_18px_36px_-18px_rgba(0,115,71,0.28)]">
-                  <div className="scroll-view-media relative size-full">
-                    <Image
-                      src={demo.image}
-                      alt={demo.imageAlt}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="project-card-image object-cover object-top"
+                <div className="relative aspect-[16/10] w-full bg-white transition-shadow duration-300 ease-out group-hover:shadow-[0_18px_36px_-18px_rgba(0,115,71,0.28)] group-focus-within:shadow-[0_18px_36px_-18px_rgba(0,115,71,0.28)]">
+                  <div className="absolute inset-0 overflow-hidden">
+                    <div className="scroll-view-media relative size-full">
+                      <Image
+                        src={demo.image}
+                        alt={demo.imageAlt}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="project-card-image object-cover object-top"
+                      />
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1f17]/28 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
                     />
                   </div>
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1f17]/28 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
+                    className="pointer-events-none absolute inset-0 z-10 border border-dashed border-[#bdbdbd]/60 transition-colors duration-200 ease-out group-hover:border-[#007347]/70 group-focus-within:border-[#007347]/70"
                   />
                   <span
                     aria-hidden="true"
-                    className="project-card-corner pointer-events-none absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-[#007347] shadow-sm ring-1 ring-[#007347]/15"
+                    className="project-card-corner pointer-events-none absolute right-3 top-3 z-20 flex size-9 items-center justify-center rounded-full bg-white/95 text-[#007347] shadow-sm ring-1 ring-[#007347]/15"
                   >
                     <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
-                  <div
-                    aria-hidden="true"
-                    className="project-card-accent pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#007347]"
-                  />
                 </div>
 
                 <div className="flex flex-1 flex-col pt-5">
