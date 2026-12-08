@@ -122,6 +122,17 @@ html {
   opacity: 1;
 }
 
+.service-card-spotlight {
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+@media (hover: hover) {
+  .service-card:hover .service-card-spotlight {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -355,6 +366,111 @@ html {
   }
 
   .project-card:focus-within .project-card-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .scroll-animate .service-accent-rule {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  .scroll-animate.in-view .service-accent-rule {
+    transform: scaleX(1);
+  }
+
+  .scroll-animate .service-price-reveal {
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-animate.in-view .service-price-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scroll-animate .service-deliverable-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-animate.in-view .service-deliverable-item {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .service-card {
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms ease,
+      border-color 260ms ease,
+      box-shadow 320ms ease;
+  }
+
+  .service-card-top-line {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-cta-arrow {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-cta-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.42) 50%,
+      transparent 75%
+    );
+    transform: translateX(-120%);
+    transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .service-plans-grid:has(.service-card:hover) .service-card:not(:hover) {
+      opacity: 0.72;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .service-card:hover .service-card-top-line {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover .service-cta-arrow,
+    .service-cta:hover .service-cta-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .service-cta-primary:hover::after {
+      transform: translateX(120%);
+    }
+  }
+
+  .service-card:focus-within {
+    transform: translateY(-6px);
+  }
+
+  .service-card:focus-within .service-card-top-line {
+    transform: scaleX(1);
+  }
+
+  .service-card:focus-within .service-cta-arrow,
+  .service-cta:focus-visible .service-cta-arrow {
     transform: translate(3px, -3px);
   }
 }
