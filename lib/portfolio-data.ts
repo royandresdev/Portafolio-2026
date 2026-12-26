@@ -126,49 +126,147 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
+export type ServicePlanFamily = "presentacion" | "tienda";
+
+export interface ServicePlanFamilyOption {
+  id: ServicePlanFamily;
+  label: string;
+}
+
+export const SERVICE_FAMILIES: ServicePlanFamilyOption[] = [
+  { id: "presentacion", label: "Sitios de presentación" },
+  { id: "tienda", label: "Catálogo y Tienda" },
+];
+
 export interface ServicePlan {
-  id: "landing" | "corporativa";
+  id: "informativa" | "corporativa" | "catalogo" | "tienda";
+  family: ServicePlanFamily;
   label: string;
   price: string;
-  metaLines: [string, string, string];
+  timeline: string;
+  metaLines: [string, string];
   summary: string;
+  domainIncluded: boolean;
+  domainNote: string;
   deliverables: string[];
+  highlighted: boolean;
   ctaLabel: string;
   whatsappMessage: string;
 }
 
 export const SERVICE_PLANS: ServicePlan[] = [
   {
-    id: "landing",
-    label: "Landing Page",
+    id: "informativa",
+    family: "presentacion",
+    label: "Página Web Informativa",
     price: "S/ 350",
-    metaLines: ["Desde", "Pago único", "Sin mensualidades"],
+    timeline: "2–4 días",
+    metaLines: ["Pago único", "Sin mensualidades"],
     summary:
-      "Una página para convertir tus anuncios en consultas por WhatsApp.",
+      "Una página diseñada a medida para convertir visitas en consultas directas por WhatsApp.",
+    domainIncluded: false,
+    domainNote: "Dominio aparte a nombre del cliente (asesoría y conexión gratis)",
     deliverables: [
-      "Diseño a tu medida",
-      "Carga rápida en celulares",
-      "WhatsApp y certificado SSL",
+      "Diseño a medida en 1 página (hasta 6–7 secciones)",
+      "Adaptada a celulares con carga rápida",
+      "Botones directos a WhatsApp y certificado SSL (candado seguro)",
+      "Alojamiento web incluido (S/ 0/mes) y mapa en Google Maps",
+      "Configuración básica para Google + 2 rondas de ajustes",
     ],
+    highlighted: true,
     ctaLabel: "Solicitar propuesta",
     whatsappMessage:
-      "Hola Roy, vi tu portafolio y quiero solicitar una propuesta para una Landing Page (desde S/ 350).",
+      "Hola Roy, vi tu portafolio y quiero solicitar una propuesta para una Página Web Informativa (S/ 350, pago único).",
   },
   {
     id: "corporativa",
+    family: "presentacion",
     label: "Web Corporativa",
     price: "S/ 650",
-    metaLines: ["Desde", "Pago único", "Sin mensualidades"],
+    timeline: "5–7 días",
+    metaLines: ["Pago único", "Sin mensualidades"],
     summary:
-      "Un sitio con varias secciones para presentar tu empresa y servicios.",
+      "Sitio multipágina para presentar tu empresa, servicios y respaldo comercial en Google.",
+    domainIncluded: true,
+    domainNote: "Incluye dominio .com (1er año) + 1 correo corporativo",
     deliverables: [
-      "Múltiples secciones",
-      "SEO básico en Google",
-      "WhatsApp, redes y Maps",
+      "Sitio web multipágina (hasta 5 páginas o vistas)",
+      "Adaptada a celulares, botones a WhatsApp y Google Maps",
+      "Certificado SSL (candado seguro) y configuración básica para Google",
+      "Alojamiento web incluido (S/ 0/mes) + 2 rondas de ajustes",
     ],
+    highlighted: false,
     ctaLabel: "Cotizar sitio web",
     whatsappMessage:
-      "Hola Roy, vi tu portafolio y quiero cotizar una Web Corporativa (desde S/ 650) para mi empresa.",
+      "Hola Roy, vi tu portafolio y quiero cotizar una Web Corporativa (S/ 650, pago único) para mi empresa.",
+  },
+  {
+    id: "catalogo",
+    family: "tienda",
+    label: "Catálogo WhatsApp",
+    price: "S/ 750",
+    timeline: "7–10 días",
+    metaLines: ["Pago único", "Sin mensualidades"],
+    summary:
+      "Catálogo filtrable autogestionable para recibir pedidos ordenados directo a tu WhatsApp.",
+    domainIncluded: true,
+    domainNote: "Incluye dominio .com (1er año) + 1 correo corporativo",
+    deliverables: [
+      "Catálogo filtrable con pedidos directos a tu WhatsApp",
+      "Panel privado para editar productos, precios y fotos",
+      "Carga inicial de 20–30 productos + capacitación de uso",
+      "Adaptada a celulares, certificado SSL y alojamiento en tu cuenta",
+    ],
+    highlighted: false,
+    ctaLabel: "Cotizar catálogo",
+    whatsappMessage:
+      "Hola Roy, vi tu portafolio y quiero cotizar un Catálogo WhatsApp autogestionable (S/ 750, pago único).",
+  },
+  {
+    id: "tienda",
+    family: "tienda",
+    label: "Tienda Online",
+    price: "S/ 950",
+    timeline: "7–12 días",
+    metaLines: ["Pago único", "Sin mensualidades"],
+    summary:
+      "Ecommerce completo con carrito, cobros en línea y gestión autónoma de productos y pedidos.",
+    domainIncluded: true,
+    domainNote: "Incluye dominio .com (1er año) + 1 correo corporativo",
+    deliverables: [
+      "Carrito de compras + pagos en línea (Culqi, Mercado Pago o Izipay)",
+      "Panel privado para gestionar productos y pedidos",
+      "Carga inicial de 20–30 productos + capacitación de uso",
+      "Adaptada a celulares, certificado SSL y alojamiento en tu cuenta",
+    ],
+    highlighted: true,
+    ctaLabel: "Cotizar tienda",
+    whatsappMessage:
+      "Hola Roy, vi tu portafolio y quiero cotizar una Tienda Online completa (S/ 950, pago único).",
+  },
+];
+
+export interface ServiceAddon {
+  id: "reservas" | "panel";
+  label: string;
+  price: string;
+  description: string;
+}
+
+export const SERVICE_ADDONS: ServiceAddon[] = [
+  {
+    id: "reservas",
+    label: "Módulo de reservas / citas con panel",
+    price: "+S/ 200",
+    description:
+      "Calendario en tiempo real y panel privado para gestionar citas y bloquear horarios.",
+  },
+  {
+    id: "panel",
+    label: "Panel editable de contenido",
+    price: "+S/ 200",
+    description:
+      "Panel privado para actualizar servicios, precios y fotos sin depender de nadie.",
   },
 ];
 
