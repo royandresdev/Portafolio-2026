@@ -28,10 +28,6 @@ export function Skills() {
   const [activeFamily, setActiveFamily] =
     useState<ServicePlanFamily>("presentacion");
 
-  const visiblePlans = SERVICE_PLANS.filter(
-    (plan) => plan.family === activeFamily
-  );
-
   return (
     <div className="border-t border-[#333333] bg-[#1B1B1B]">
       <section id="servicios" className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
@@ -71,8 +67,19 @@ export function Skills() {
               <div
                 role="tablist"
                 aria-label="Categorías de planes web"
-                className="inline-flex w-full border border-[#333333] bg-[#151515] p-1 sm:w-auto"
+                className="relative grid w-full grid-cols-2 border border-[#333333] bg-[#151515] p-1 sm:inline-grid sm:w-auto sm:min-w-[400px]"
               >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    transform:
+                      activeFamily === "presentacion"
+                        ? "translateX(0%)"
+                        : "translateX(100%)",
+                  }}
+                  className="service-tab-indicator pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-[#00ff99]"
+                />
+
                 {SERVICE_FAMILIES.map((family) => {
                   const isActive = family.id === activeFamily;
                   return (
@@ -82,11 +89,11 @@ export function Skills() {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      aria-controls="service-plans-panel"
+                      aria-controls={`service-plans-panel-${family.id}`}
                       onClick={() => setActiveFamily(family.id)}
-                      className={`min-h-[44px] flex-1 whitespace-nowrap px-4 py-2 text-[14px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#00ff99] sm:flex-none sm:px-5 ${
+                      className={`relative z-10 min-h-[44px] whitespace-nowrap px-2 py-2 text-[13px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#00ff99] sm:px-5 sm:text-[14px] ${
                         isActive
-                          ? "bg-[#00ff99] font-bold text-[#0b120e]"
+                          ? "font-bold text-[#0b120e]"
                           : "font-medium text-[#bdbdbd] hover:text-[#eaeaea]"
                       }`}
                     >
@@ -97,145 +104,163 @@ export function Skills() {
               </div>
             </div>
 
-            <div
-              id="service-plans-panel"
-              role="tabpanel"
-              aria-labelledby={`tab-${activeFamily}`}
-              className="service-plans-grid grid w-full grid-cols-1 gap-6 sm:grid-cols-2"
-            >
-              {visiblePlans.map((plan, index) => {
-                const isHighlighted = plan.highlighted;
-                const spotlightStyle = {
-                  "--spotlight-color": isHighlighted
-                    ? "rgba(0, 255, 153, 0.11)"
-                    : "rgba(255, 255, 255, 0.06)",
+            <div className="relative grid grid-cols-1 grid-rows-1">
+              {SERVICE_FAMILIES.map((family) => {
+                const isActive = family.id === activeFamily;
+                const familyPlans = SERVICE_PLANS.filter(
+                  (plan) => plan.family === family.id
+                );
+                const panelStyle = {
+                  "--panel-offset":
+                    family.id === "presentacion" ? "-14px" : "14px",
                 } as CSSProperties;
 
                 return (
-                  <article
-                    key={plan.id}
-                    onPointerMove={handleCardPointerMove}
-                    style={spotlightStyle}
-                    className={
-                      isHighlighted
-                        ? "service-card group relative flex h-full min-h-[480px] flex-col overflow-hidden rounded-none border border-[#00ff99]/45 border-t-2 border-t-[#00ff99] bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.1),transparent_60%),#1A211E] px-5 py-6 hover:border-[#00ff99]/75 hover:shadow-[0_18px_40px_-20px_rgba(0,255,153,0.28)] lg:min-h-[540px]"
-                        : "service-card group relative flex h-full min-h-[480px] flex-col overflow-hidden rounded-none border border-[#333333] bg-[#1c1c1c] px-5 py-6 hover:border-[#00ff99]/45 lg:min-h-[540px]"
-                    }
+                  <div
+                    key={family.id}
+                    id={`service-plans-panel-${family.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`tab-${family.id}`}
+                    aria-hidden={!isActive}
+                    data-active={isActive}
+                    style={panelStyle}
+                    className="service-tab-panel col-start-1 row-start-1 h-full"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="service-card-spotlight pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          "radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--spotlight-color), transparent 65%)",
-                      }}
-                    />
+                    <div className="service-plans-grid grid h-full w-full grid-cols-1 gap-6 sm:grid-cols-2">
+                      {familyPlans.map((plan) => {
+                        const isHighlighted = plan.highlighted;
+                        const spotlightStyle = {
+                          "--spotlight-color": isHighlighted
+                            ? "rgba(0, 255, 153, 0.11)"
+                            : "rgba(255, 255, 255, 0.06)",
+                        } as CSSProperties;
 
-                    {!isHighlighted && (
-                      <div
-                        aria-hidden="true"
-                        className="service-card-top-line pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#00ff99]"
-                      />
-                    )}
-
-                    <div className="relative z-10 flex h-full flex-col">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="text-[14px] font-bold leading-[23px] tracking-[-0.02em] text-[#eaeaea]">
-                          {plan.label}
-                        </h3>
-                        <span className="shrink-0 whitespace-nowrap tabular-nums text-[13px] leading-[20px] text-[#bdbdbd]">
-                          {plan.timeline}
-                        </span>
-                      </div>
-
-                      <div className="mt-3 flex items-center gap-3">
-                        <div className="overflow-hidden">
-                          <span
-                            style={{ transitionDelay: `${index * 100}ms` }}
-                            className={`service-price-reveal inline-block shrink-0 whitespace-nowrap tabular-nums text-[36px] font-bold leading-[44px] xl:text-[40px] ${
+                        return (
+                          <article
+                            key={plan.id}
+                            onPointerMove={handleCardPointerMove}
+                            style={spotlightStyle}
+                            className={
                               isHighlighted
-                                ? "text-[#00ff99]"
-                                : "text-[#eaeaea]"
-                            }`}
+                                ? "service-card group relative flex h-full min-h-[480px] flex-col overflow-hidden rounded-none border border-[#00ff99]/45 border-t-2 border-t-[#00ff99] bg-[radial-gradient(ellipse_at_top_left,rgba(0,255,153,0.1),transparent_60%),#1A211E] px-5 py-6 hover:border-[#00ff99]/75 hover:shadow-[0_18px_40px_-20px_rgba(0,255,153,0.28)] lg:min-h-[540px]"
+                                : "service-card group relative flex h-full min-h-[480px] flex-col overflow-hidden rounded-none border border-[#333333] bg-[#1c1c1c] px-5 py-6 hover:border-[#00ff99]/45 lg:min-h-[540px]"
+                            }
                           >
-                            {plan.price}
-                          </span>
-                        </div>
-                        <div className="text-[13px] leading-[20px] text-[#bdbdbd] sm:text-[14px] sm:leading-[22px]">
-                          {plan.metaLines.map((line) => (
-                            <p key={line} className="whitespace-nowrap">
-                              {line}
-                            </p>
-                          ))}
-                        </div>
-                      </div>
-
-                      <p className="mt-4 text-[14px] leading-[23px] text-[#eaeaea]">
-                        {plan.summary}
-                      </p>
-
-                      <div
-                        className={`mt-4 flex items-start gap-2 border-y py-2.5 text-[13px] leading-[20px] ${
-                          plan.domainIncluded
-                            ? isHighlighted
-                              ? "border-[#00ff99]/20 text-[#eaeaea]"
-                              : "border-[#333333] text-[#eaeaea]"
-                            : "border-[#333333] text-[#bdbdbd]"
-                        }`}
-                      >
-                        {plan.domainIncluded && (
-                          <Globe
-                            className="mt-0.5 size-4 shrink-0 text-[#00ff99]"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span>{plan.domainNote}</span>
-                      </div>
-
-                      <ul
-                        className={`mt-2 flex-1 divide-y ${
-                          isHighlighted
-                            ? "divide-[#00ff99]/15"
-                            : "divide-[#333333]"
-                        }`}
-                      >
-                        {plan.deliverables.map((point, pointIndex) => (
-                          <li
-                            key={point}
-                            style={{
-                              transitionDelay: `${index * 80 + pointIndex * 40}ms`,
-                            }}
-                            className="service-deliverable-item flex items-start gap-3 py-2.5 text-[14px] leading-[23px] text-[#eaeaea]"
-                          >
-                            <Check
-                              className="mt-1 size-4 shrink-0 text-[#00ff99]"
+                            <div
                               aria-hidden="true"
+                              className="service-card-spotlight pointer-events-none absolute inset-0"
+                              style={{
+                                background:
+                                  "radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--spotlight-color), transparent 65%)",
+                              }}
                             />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
 
-                      <div className="mt-6">
-                        <a
-                          href={buildWhatsAppUrl(plan.whatsappMessage)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={
-                            isHighlighted
-                              ? "service-cta service-cta-primary relative inline-flex h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#00ff99] px-6 text-[14px] font-bold text-[#0b120e] transition-colors duration-150 hover:bg-[#00ff99]/90"
-                              : "service-cta inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#4f4f4f] bg-[#242424] px-6 text-[14px] font-semibold text-[#eaeaea] transition-colors duration-150 hover:border-[#00ff99] hover:bg-[#00ff99]/10 hover:text-[#00ff99]"
-                          }
-                        >
-                          <span>{plan.ctaLabel}</span>
-                          <ArrowUpRight
-                            className="service-cta-arrow size-4"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      </div>
+                            {!isHighlighted && (
+                              <div
+                                aria-hidden="true"
+                                className="service-card-top-line pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#00ff99]"
+                              />
+                            )}
+
+                            <div className="relative z-10 flex h-full flex-col">
+                              <div className="flex items-baseline justify-between gap-3">
+                                <h3 className="text-[14px] font-bold leading-[23px] tracking-[-0.02em] text-[#eaeaea]">
+                                  {plan.label}
+                                </h3>
+                                <span className="shrink-0 whitespace-nowrap tabular-nums text-[13px] leading-[20px] text-[#bdbdbd]">
+                                  {plan.timeline}
+                                </span>
+                              </div>
+
+                              <div className="mt-3 flex items-center gap-3">
+                                <div className="overflow-hidden">
+                                  <span
+                                    className={`inline-block shrink-0 whitespace-nowrap tabular-nums text-[36px] font-bold leading-[44px] xl:text-[40px] ${
+                                      isHighlighted
+                                        ? "text-[#00ff99]"
+                                        : "text-[#eaeaea]"
+                                    }`}
+                                  >
+                                    {plan.price}
+                                  </span>
+                                </div>
+                                <div className="text-[13px] leading-[20px] text-[#bdbdbd] sm:text-[14px] sm:leading-[22px]">
+                                  {plan.metaLines.map((line) => (
+                                    <p key={line} className="whitespace-nowrap">
+                                      {line}
+                                    </p>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <p className="mt-4 text-[14px] leading-[23px] text-[#eaeaea]">
+                                {plan.summary}
+                              </p>
+
+                              <div
+                                className={`mt-4 flex items-start gap-2 border-y py-2.5 text-[13px] leading-[20px] ${
+                                  plan.domainIncluded
+                                    ? isHighlighted
+                                      ? "border-[#00ff99]/20 text-[#eaeaea]"
+                                      : "border-[#333333] text-[#eaeaea]"
+                                    : "border-[#333333] text-[#bdbdbd]"
+                                }`}
+                              >
+                                {plan.domainIncluded && (
+                                  <Globe
+                                    className="mt-0.5 size-4 shrink-0 text-[#00ff99]"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                                <span>{plan.domainNote}</span>
+                              </div>
+
+                              <ul
+                                className={`mt-2 flex-1 divide-y ${
+                                  isHighlighted
+                                    ? "divide-[#00ff99]/15"
+                                    : "divide-[#333333]"
+                                }`}
+                              >
+                                {plan.deliverables.map((point) => (
+                                  <li
+                                    key={point}
+                                    className="flex items-start gap-3 py-2.5 text-[14px] leading-[23px] text-[#eaeaea]"
+                                  >
+                                    <Check
+                                      className="mt-1 size-4 shrink-0 text-[#00ff99]"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+
+                              <div className="mt-auto pt-6">
+                                <a
+                                  href={buildWhatsAppUrl(plan.whatsappMessage)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={isActive ? undefined : -1}
+                                  className={
+                                    isHighlighted
+                                      ? "service-cta service-cta-primary relative inline-flex h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#00ff99] px-6 text-[14px] font-bold text-[#0b120e] transition-colors duration-150 hover:bg-[#00ff99]/90"
+                                      : "service-cta inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#4f4f4f] bg-[#242424] px-6 text-[14px] font-semibold text-[#eaeaea] transition-colors duration-150 hover:border-[#00ff99] hover:bg-[#00ff99]/10 hover:text-[#00ff99]"
+                                  }
+                                >
+                                  <span>{plan.ctaLabel}</span>
+                                  <ArrowUpRight
+                                    className="service-cta-arrow size-4"
+                                    aria-hidden="true"
+                                  />
+                                </a>
+                              </div>
+                            </div>
+                          </article>
+                        );
+                      })}
                     </div>
-                  </article>
+                  </div>
                 );
               })}
             </div>

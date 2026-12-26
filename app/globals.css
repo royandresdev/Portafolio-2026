@@ -104,6 +104,18 @@ html {
   pointer-events: auto;
 }
 
+.service-tab-panel {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.service-tab-panel[data-active="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
 .process-url-bar {
   display: grid;
   grid-template-rows: 0fr;
@@ -447,6 +459,26 @@ html {
       opacity 300ms ease,
       border-color 260ms ease,
       box-shadow 320ms ease;
+  }
+
+  .service-tab-indicator {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-tab-panel {
+    transform: translateX(var(--panel-offset, 14px));
+    transition:
+      opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 240ms;
+  }
+
+  .service-tab-panel[data-active="true"] {
+    transform: translateX(0);
+    transition:
+      opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) 50ms,
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1) 50ms,
+      visibility 0s linear 0s;
   }
 
   .service-card-top-line {

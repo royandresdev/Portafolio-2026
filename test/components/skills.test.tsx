@@ -19,28 +19,73 @@ beforeAll(() => {
 });
 
 describe("Componente: Skills", () => {
-  it("muestra por defecto los planes de Sitios de presentación", () => {
-    render(<Skills />);
+  it("muestra activo Sitios de presentación y oculta el panel inactivo sin desmontarlo", () => {
+    const { container } = render(<Skills />);
+
+    const tabPresentacion = screen.getByRole("tab", {
+      name: "Sitios de presentación",
+    });
+    const tabTienda = screen.getByRole("tab", { name: "Catálogo y Tienda" });
+    const panelPresentacion = container.querySelector(
+      "#service-plans-panel-presentacion"
+    );
+    const panelTienda = container.querySelector("#service-plans-panel-tienda");
+
+    expect(tabPresentacion).toHaveAttribute("aria-selected", "true");
+    expect(tabTienda).toHaveAttribute("aria-selected", "false");
+    expect(panelPresentacion).toHaveAttribute("data-active", "true");
+    expect(panelPresentacion).toHaveAttribute("aria-hidden", "false");
+    expect(panelTienda).toHaveAttribute("data-active", "false");
+    expect(panelTienda).toHaveAttribute("aria-hidden", "true");
+
+    const inactiveLinks = panelTienda?.querySelectorAll("a") ?? [];
+    expect(inactiveLinks.length).toBeGreaterThan(0);
+    inactiveLinks.forEach((link) => {
+      expect(link).toHaveAttribute("tabindex", "-1");
+    });
 
     expect(screen.getByText("Página Web Informativa")).toBeInTheDocument();
     expect(screen.getByText("S/ 350")).toBeInTheDocument();
     expect(screen.getByText("Web Corporativa")).toBeInTheDocument();
     expect(screen.getByText("S/ 650")).toBeInTheDocument();
-    expect(screen.queryByText("Tienda Online")).not.toBeInTheDocument();
   });
 
-  it("permite alternar a la pestaña Catálogo y Tienda", () => {
-    render(<Skills />);
+  it("alterna el estado activo al hacer clic en Catálogo y Tienda", () => {
+    const { container } = render(<Skills />);
 
-    fireEvent.click(screen.getByRole("tab", { name: "Catálogo y Tienda" }));
+    const tabPresentacion = screen.getByRole("tab", {
+      name: "Sitios de presentación",
+    });
+    const tabTienda = screen.getByRole("tab", { name: "Catálogo y Tienda" });
+    fireEvent.click(tabTienda);
+
+    const panelPresentacion = container.querySelector(
+      "#service-plans-panel-presentacion"
+    );
+    const panelTienda = container.querySelector("#service-plans-panel-tienda");
+
+    expect(tabTienda).toHaveAttribute("aria-selected", "true");
+    expect(tabPresentacion).toHaveAttribute("aria-selected", "false");
+    expect(panelTienda).toHaveAttribute("data-active", "true");
+    expect(panelTienda).toHaveAttribute("aria-hidden", "false");
+    expect(panelPresentacion).toHaveAttribute("data-active", "false");
+    expect(panelPresentacion).toHaveAttribute("aria-hidden", "true");
+
+    const activeTiendaLinks = panelTienda?.querySelectorAll("a") ?? [];
+    activeTiendaLinks.forEach((link) => {
+      expect(link).not.toHaveAttribute("tabindex", "-1");
+    });
+
+    const inactivePresentacionLinks =
+      panelPresentacion?.querySelectorAll("a") ?? [];
+    inactivePresentacionLinks.forEach((link) => {
+      expect(link).toHaveAttribute("tabindex", "-1");
+    });
 
     expect(screen.getByText("Catálogo WhatsApp")).toBeInTheDocument();
     expect(screen.getByText("S/ 750")).toBeInTheDocument();
     expect(screen.getByText("Tienda Online")).toBeInTheDocument();
     expect(screen.getByText("S/ 950")).toBeInTheDocument();
-    expect(
-      screen.queryByText("Página Web Informativa")
-    ).not.toBeInTheDocument();
   });
 
   it("muestra los módulos adicionales y la garantía técnica de 30 días", () => {
