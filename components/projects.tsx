@@ -24,7 +24,7 @@ export function Projects() {
             <AnimateOnScroll
               key={demo.id}
               animation="fade-up"
-              delay={index * 110}
+              delay={(index % 3) * 110}
               className="h-full"
             >
               <article className="project-card group relative flex h-full flex-col">

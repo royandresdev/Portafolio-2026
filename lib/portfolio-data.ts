@@ -24,24 +24,26 @@ export interface LiveDemo {
 
 export const LIVE_DEMOS: LiveDemo[] = [
   {
-    id: "aurea-derm",
-    name: "Aurea Derm",
-    niche: "Medicina Estética y Láser",
+    id: "voltrix-ingenieria",
+    name: "Voltrix Ingeniería",
+    niche: "Ingeniería Eléctrica Industrial",
     outcome:
-      "Catálogo filtrable de promociones, respaldo de médicos colegiados y selector de sedes conectado directo a WhatsApp.",
-    url: "https://demo-aurea-derm.vercel.app",
-    image: "/demos/aurea-derm-screen.png",
-    imageAlt: "Vista de demo web para clínica estética Aurea Derm",
+      "Servicios técnicos en baja y media tensión, respaldo de equipos calibrados y cotización industrial directa por WhatsApp.",
+    url: "https://demo-voltrix-ingenieria.vercel.app",
+    image: "/demos/voltrix-ingenieria-screen.png",
+    imageAlt:
+      "Vista de demo web para empresa de ingeniería eléctrica Voltrix Ingeniería",
   },
   {
-    id: "sonrisa-kids",
-    name: "Sonrisa Kids",
-    niche: "Odontopediatría",
+    id: "velia-studio",
+    name: "Velia Nail & Spa",
+    niche: "Salón de Uñas y Spa",
     outcome:
-      "Especialidades interactivas, packs de higiene por edad y enfoque cercano diseñado para dar tranquilidad a los padres.",
-    url: "https://demo-sonrisa-kids.vercel.app",
-    image: "/demos/sonrisa-kids-screen.png",
-    imageAlt: "Vista de demo web para clínica odontopediátrica Sonrisa Kids",
+      "Guía de tarifas por categoría, galería de trabajos reales y reserva de citas por servicio conectada directo a WhatsApp.",
+    url: "https://demo-velia-studio-mu.vercel.app",
+    image: "/demos/velia-studio-screen.png",
+    imageAlt:
+      "Vista de demo web para estudio de uñas y spa Velia Nail & Spa",
   },
   {
     id: "villa-sol",
@@ -51,7 +53,29 @@ export const LIVE_DEMOS: LiveDemo[] = [
       "Selector de Estadía Privada o Eventos, galería de espacios y cotización inmediata con fecha tentativa por WhatsApp.",
     url: "https://demo-villa-sol.vercel.app",
     image: "/demos/villa-sol-screen.png",
-    imageAlt: "Vista de demo web para casa de campo Villa Sol Cieneguilla",
+    imageAlt:
+      "Vista de demo web para casa de campo Villa Sol Cieneguilla",
+  },
+  {
+    id: "sonrisa-kids",
+    name: "Sonrisa Kids",
+    niche: "Odontopediatría",
+    outcome:
+      "Especialidades interactivas, packs de higiene por edad y enfoque cercano diseñado para dar tranquilidad a los padres.",
+    url: "https://demo-sonrisa-kids.vercel.app",
+    image: "/demos/sonrisa-kids-screen.png",
+    imageAlt:
+      "Vista de demo web para clínica odontopediátrica Sonrisa Kids",
+  },
+  {
+    id: "aurea-derm",
+    name: "Aurea Derm",
+    niche: "Medicina Estética y Láser",
+    outcome:
+      "Catálogo filtrable de promociones, respaldo de médicos colegiados y selector de sedes conectado directo a WhatsApp.",
+    url: "https://demo-aurea-derm.vercel.app",
+    image: "/demos/aurea-derm-screen.png",
+    imageAlt: "Vista de demo web para clínica estética Aurea Derm",
   },
 ];
 
